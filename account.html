@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accedi o registrati — Vetrina Auto</title>
+<meta name="description" content="Registrati gratis a Vetrina Auto: un unico account per Vetrina Auto, Vetrina Occasioni Termini Imerese e l'area clienti di Siti Web & Social Media Manager.">
+<link rel="stylesheet" href="style.css">
+<script src="firebase-config.js"></script>
+</head>
+<body>
+<header>
+  <p class="nome-sito">Vetrina Auto</p>
+  <p class="sottotitolo">Annunci di auto, moto e veicoli a Termini Imerese e in Sicilia</p>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="pubblica.html">Pubblica un annuncio</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="account.html" id="auth-link">Accedi</a></li>
+    </ul>
+  </nav>
+</header>
+<main>
+  <h1>Il tuo account</h1>
+  <p id="auth-msg" class="auth-msg" style="display:none"></p>
+
+  <div id="box-non-autenticato">
+    <p>Registrati gratis: il tuo account è <strong>unico per tutti i nostri siti</strong> — Vetrina Auto, Vetrina Occasioni Termini Imerese e l'area clienti di Siti Web &amp; Social Media Manager.</p>
+
+    <div class="auth-griglia">
+      <form id="form-accesso" class="auth-box">
+        <h2>Accedi</h2>
+        <label>Email
+          <input type="email" id="log-email" required autocomplete="email">
+        </label>
+        <label>Password
+          <input type="password" id="log-password" required autocomplete="current-password">
+        </label>
+        <button type="submit" class="pulsante">Accedi</button>
+        <button type="button" id="btn-google" class="pulsante pulsante-google">Accedi con Google</button>
+      </form>
+
+      <form id="form-registrazione" class="auth-box">
+        <h2>Registrati</h2>
+        <label>Email
+          <input type="email" id="reg-email" required autocomplete="email">
+        </label>
+        <label>Password (almeno 6 caratteri)
+          <input type="password" id="reg-password" required autocomplete="new-password" minlength="6">
+        </label>
+        <button type="submit" class="pulsante">Crea il mio account</button>
+        <p class="nota">Registrandoti accetti la nostra <a href="privacy.html">informativa privacy</a>. Niente spam: la tua email serve solo per il tuo account.</p>
+      </form>
+    </div>
+  </div>
+
+  <div id="box-autenticato" style="display:none">
+    <p>Hai effettuato l'accesso come <strong id="auth-email"></strong>.</p>
+    <p>Per pubblicare un annuncio di un veicolo, segui le istruzioni in <a href="pubblica.html">Pubblica un annuncio</a>: ce lo mandi e lo mettiamo online noi, gratis.</p>
+    <p><button type="button" id="btn-esci" class="pulsante pulsante-google">Esci</button></p>
+  </div>
+</main>
+<footer>
+  <p>Vetrina Auto — vetrina di annunci di veicoli gestita da Gianluca Bisesi, attività «Siti Web &amp; Social Media Manager» (<a href="https://www.vetrina2027.it" target="_blank" rel="noopener">www.vetrina2027.it</a>)</p>
+  <p>Email: <a href="mailto:contatti@vetrina2027.it">contatti@vetrina2027.it</a> · <a href="privacy.html">Privacy</a></p>
+</footer>
+<script type="module" src="auth.js"></script>
+</body>
+</html>
