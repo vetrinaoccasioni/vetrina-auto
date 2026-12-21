@@ -211,3 +211,10 @@ footer a { color: #ffd9ae; }
 }
 
 .pulsante-whatsapp { background: #25d366; }
+
+/* Foto degli annunci */
+.foto-annuncio { width: 100%; border-radius: 10px; margin-bottom: 10px; display: block; }
+.foto-mini { display: flex; gap: 6px; margin-bottom: 10px; }
+.foto-mini img { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; }
+.anteprime-foto { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 10px; }
+.anteprima-foto { width: 72px; height: 72px; object-fit: cover; border-radius: 8px; border: 1px solid #d5dce2; }

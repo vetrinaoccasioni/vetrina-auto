@@ -30,6 +30,17 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
     }[c]));
   }
 
+  function fotoHtml(a) {
+    if (!a.foto || !a.foto.length) return "";
+    let h = '<img class="foto-annuncio" src="' + a.foto[0] + '" alt="Foto annuncio">';
+    if (a.foto.length > 1) {
+      h += '<div class="foto-mini">';
+      a.foto.slice(1).forEach((s) => { h += '<img src="' + s + '" alt="Foto annuncio">'; });
+      h += "</div>";
+    }
+    return h;
+  }
+
   // --- Home: vetrina annunci approvati di questo sito, con filtro categoria ---
   const vetrina = document.getElementById("vetrina-annunci");
   if (vetrina) {
@@ -51,7 +62,7 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
       }
       let html = '<div class="griglia-categorie">';
       daMostrare.forEach((a) => {
-        html += '<div class="riquadro"><h3>' + esc(a.titolo) + '</h3><p>' +
+        html += '<div class="riquadro">' + fotoHtml(a) + '<h3>' + esc(a.titolo) + '</h3><p>' +
           esc(a.descrizione) + '</p><p><strong>' + esc(a.prezzo) + '</strong> · ' +
           esc(a.zona) + '</p><p><span class="etichetta-categoria">' +
           esc(a.categoria) + '</span></p></div>';
@@ -124,6 +135,55 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
         if (avviso) avviso.style.display = "block";
       }
     });
+
+    // --- Foto dell'annuncio: massimo 5, compresse e salvate nell'annuncio ---
+    const inputFoto = document.getElementById("an-foto");
+    let fotoPronte = [];
+    function comprimiFoto(file) {
+      return new Promise((resolve) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          const maxLato = 900;
+          const scala = Math.min(1, maxLato / Math.max(img.width, img.height));
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scala);
+          canvas.height = Math.round(img.height * scala);
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          let dati = canvas.toDataURL("image/jpeg", 0.72);
+          if (dati.length > 260000) dati = canvas.toDataURL("image/jpeg", 0.55);
+          resolve(dati);
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); resolve(null); };
+        img.src = url;
+      });
+    }
+    if (inputFoto) {
+      const anteprime = document.getElementById("an-anteprime");
+      inputFoto.addEventListener("change", async () => {
+        fotoPronte = [];
+        if (anteprime) anteprime.innerHTML = "";
+        const scelti = Array.from(inputFoto.files || []);
+        for (const f of scelti.slice(0, 5)) {
+          const d = await comprimiFoto(f);
+          if (d) {
+            fotoPronte.push(d);
+            if (anteprime) {
+              const im = document.createElement("img");
+              im.src = d; im.alt = "Foto annuncio"; im.className = "anteprima-foto";
+              anteprime.appendChild(im);
+            }
+          }
+        }
+        if (scelti.length > 5 && anteprime) {
+          const p = document.createElement("p");
+          p.className = "nota";
+          p.textContent = "Hai scelto più di 5 foto: terrò le prime 5.";
+          anteprime.appendChild(p);
+        }
+      });
+    }
     form.addEventListener("submit", async (ev) => {
       ev.preventDefault();
       const u = auth.currentUser;
@@ -140,10 +200,14 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
           email: u.email,
           sito: SITO,
           stato: "attesa",
+          foto: fotoPronte,
           creato: serverTimestamp()
         });
         form.reset();
-        msg.textContent = "Annuncio inviato! Lo pubblichiamo dopo una breve verifica del gestore.";
+        fotoPronte = [];
+        const antOk = document.getElementById("an-anteprime");
+        if (antOk) antOk.innerHTML = "";
+        msg.textContent = "Annuncio inviato! Adesso analizzeremo il contenuto del suo annuncio e provvederemo alla pubblicazione se non viola le nostre regole.";
         msg.className = "auth-msg ok";
         msg.style.display = "block";
       } catch (e) {
