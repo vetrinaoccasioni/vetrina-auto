@@ -226,6 +226,11 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
         msg.textContent = "Annuncio inviato! Adesso analizzeremo il contenuto del suo annuncio e provvederemo alla pubblicazione se non viola le nostre regole.";
         msg.className = "auth-msg ok";
         msg.style.display = "block";
+        const banner = document.createElement("div");
+        banner.className = "banner-invio";
+        banner.textContent = msg.textContent;
+        document.body.appendChild(banner);
+        setTimeout(() => banner.remove(), 5000);
       } catch (e) {
         msg.textContent = "Invio non riuscito: riprova tra poco.";
         msg.className = "auth-msg errore";
