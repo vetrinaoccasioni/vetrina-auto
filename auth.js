@@ -4,7 +4,8 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
   getAuth, onAuthStateChanged, createUserWithEmailAndPassword,
-  signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, signOut
+  signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, signOut,
+  sendEmailVerification
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const cfg = window.FIREBASE_CONFIG || {};
@@ -59,6 +60,24 @@ if (boxFuori) {
           boxDentro.style.display = "block";
           const em = document.getElementById("auth-email");
           if (em) em.textContent = u.email;
+          // Avviso verifica email: senza verifica non si possono pubblicare annunci.
+          let avv = document.getElementById("avviso-verifica");
+          if (!u.emailVerified) {
+            if (!avv) {
+              avv = document.createElement("div");
+              avv.id = "avviso-verifica";
+              avv.className = "auth-box";
+              avv.innerHTML = "<p><strong>Email da verificare.</strong> Ti abbiamo inviato un'email con un link di verifica: cliccalo per attivare l'account. Senza la verifica non puoi pubblicare annunci.</p>" +
+                '<p><button type="button" id="btn-reinvia-verifica" class="pulsante">Reinvia email di verifica</button></p>';
+              boxDentro.insertBefore(avv, boxDentro.firstChild);
+              document.getElementById("btn-reinvia-verifica").addEventListener("click", async () => {
+                try {
+                  await sendEmailVerification(auth.currentUser);
+                  messaggio("Email di verifica inviata di nuovo: controlla la tua casella (anche lo spam).", true);
+                } catch (e) { messaggio(erroreLeggibile(e), false); }
+              });
+            }
+          } else if (avv) { avv.remove(); }
         }
         document.dispatchEvent(new CustomEvent("auth-pronto", { detail: { user: u } }));
       } else {
@@ -71,10 +90,11 @@ if (boxFuori) {
     if (fReg) fReg.addEventListener("submit", async (ev) => {
       ev.preventDefault();
       try {
-        await createUserWithEmailAndPassword(auth,
+        const cred = await createUserWithEmailAndPassword(auth,
           document.getElementById("reg-email").value.trim(),
           document.getElementById("reg-password").value);
-        messaggio("Registrazione completata: benvenuto!", true);
+        try { await sendEmailVerification(cred.user); } catch (e) {}
+        messaggio("Registrazione completata! Ti abbiamo inviato un'email di verifica: clicca il link nell'email per attivare l'account. Senza la verifica non potrai pubblicare annunci.", true);
       } catch (e) { messaggio(erroreLeggibile(e), false); }
     });
 

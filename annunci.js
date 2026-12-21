@@ -126,13 +126,29 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
   const form = document.getElementById("form-annuncio");
   if (form) {
     const avviso = document.getElementById("avviso-login");
+    const avvisoOriginale = avviso ? avviso.innerHTML : "";
     onAuthStateChanged(auth, (u) => {
-      if (u) {
+      if (u && u.emailVerified) {
         form.style.display = "block";
         if (avviso) avviso.style.display = "none";
+      } else if (u) {
+        form.style.display = "none";
+        if (avviso) {
+          avviso.style.display = "block";
+          avviso.innerHTML = "<strong>Email da verificare.</strong> Per pubblicare devi prima verificare il tuo indirizzo: apri l'email di verifica che ti abbiamo inviato e clicca il link, poi ricarica questa pagina. " +
+            '<button type="button" id="btn-reinvia-verifica2" class="pulsante">Reinvia email di verifica</button>';
+          const b = document.getElementById("btn-reinvia-verifica2");
+          if (b) b.addEventListener("click", async () => {
+            try {
+              const { sendEmailVerification } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js");
+              await sendEmailVerification(auth.currentUser);
+              b.textContent = "Email inviata: controlla la casella";
+            } catch (e) { b.textContent = "Invio non riuscito: riprova tra poco"; }
+          });
+        }
       } else {
         form.style.display = "none";
-        if (avviso) avviso.style.display = "block";
+        if (avviso) { avviso.style.display = "block"; avviso.innerHTML = avvisoOriginale; }
       }
     });
 
@@ -187,7 +203,7 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
     form.addEventListener("submit", async (ev) => {
       ev.preventDefault();
       const u = auth.currentUser;
-      if (!u) return;
+      if (!u || !u.emailVerified) return;
       const msg = document.getElementById("annuncio-msg");
       try {
         await addDoc(collection(db, "annunci"), {
