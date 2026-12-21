@@ -6,7 +6,9 @@
   <link rel="icon" type="image/webp" href="logo.webp">
 <title>Accedi o registrati — Vetrina Auto</title>
 <meta name="description" content="Registrati gratis a Vetrina Auto: un unico account per Vetrina Auto, Vetrina Occasioni Termini Imerese e l'area clienti di Siti Web & Social Media Manager.">
-<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#1f4e79">
+  <link rel="stylesheet" href="style.css">
 <script src="firebase-config.js"></script>
 </head>
 <body>
@@ -82,5 +84,13 @@
 <a href="https://sitoa99.it/" style="color:#ffb400">Sito a 99€</a> &middot;
 <a href="https://www.vetrina2027.it/" style="color:#ffb400">Siti Web &amp; Social Media Manager</a>
 </div>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
+</script>
 </body>
 </html>
