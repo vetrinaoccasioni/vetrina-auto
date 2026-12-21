@@ -30,7 +30,36 @@
 </header>
 <main>
   <h1>Pubblica il tuo annuncio, gratis</h1>
-  <p>Prepari il testo dell'annuncio, ce lo mandi e lo pubblichiamo noi sulla vetrina. La pubblicazione è <strong>gratuita</strong>.</p>
+  <p>Se sei <strong>registrato</strong>, pubblichi il tuo annuncio da solo con il modulo qui sotto: entra in attesa e va online dopo la verifica del gestore. Altrimenti prepari il testo, ce lo mandi e lo pubblichiamo noi. La pubblicazione è <strong>gratuita</strong>.</p>
+
+  <h2>Il modulo di pubblicazione</h2>
+  <p id="avviso-login">Per usare il modulo devi prima <a href="account.html">accedere o registrarti</a>: è gratis e richiede un minuto.</p>
+  <form id="form-annuncio" class="auth-box" style="display:none">
+    <label>Titolo dell'annuncio
+      <input type="text" id="an-titolo" required maxlength="80" placeholder="Es. Fiat Panda 1.0 Hybrid 2021">
+    </label>
+    <label>Categoria
+      <select id="an-categoria" required>
+        <option value="Auto">Auto</option>
+        <option value="Moto">Moto</option>
+        <option value="Furgoni e veicoli commerciali">Furgoni e veicoli commerciali</option>
+        <option value="Ricambi e accessori">Ricambi e accessori</option>
+        <option value="Altro">Altro</option>
+      </select>
+    </label>
+    <label>Descrizione
+      <textarea id="an-descrizione" required rows="4" maxlength="600" placeholder="Marca, modello, anno, chilometri, condizioni, eventuali difetti"></textarea>
+    </label>
+    <label>Prezzo
+      <input type="text" id="an-prezzo" required maxlength="30" placeholder="Es. 6.900 € oppure Trattabile">
+    </label>
+    <label>Zona
+      <input type="text" id="an-zona" required maxlength="50" placeholder="Es. Termini Imerese">
+    </label>
+    <button type="submit" class="pulsante">Invia l'annuncio</button>
+    <p class="nota">L'annuncio entra in attesa e viene pubblicato dopo la verifica del gestore. Puoi seguire lo stato dei tuoi annunci in <a href="account.html">Il mio account</a>.</p>
+  </form>
+  <p id="annuncio-msg" class="auth-msg" style="display:none"></p>
 
   <h2>Cosa scrivere nell'annuncio</h2>
   <ul class="elenco">
@@ -45,7 +74,7 @@
   <h2>Dove inviare l'annuncio</h2>
   <ul class="elenco">
     <li><strong>Messenger</strong>: scrivi alla Pagina Facebook «Siti Web &amp; Social Media Manager» — è il canale più veloce, e gli interessati ti risponderanno lì.</li>
-    <li><strong>Email</strong>: scrivi a <a href="mailto:contatti@vetrina2027.it">contatti@vetrina2027.it</a> allegando le foto.</li>
+    <li><strong>Email</strong>: usa il bottone «Scrivimi via email» in fondo alla pagina, allegando le foto.</li>
   </ul>
   <p>Dopo la pubblicazione, chi è interessato ti contatta su Messenger: trattativa, pagamento e passaggio di proprietà li gestisci direttamente tu.</p>
 
@@ -60,9 +89,11 @@
 </main>
 <footer>
   <p>Vetrina Auto — vetrina di annunci di veicoli gestita da Gianluca Bisesi, attività «Siti Web &amp; Social Media Manager» (<a href="https://www.vetrina2027.it" target="_blank" rel="noopener">www.vetrina2027.it</a>)</p>
-  <p>Email: <a href="mailto:contatti@vetrina2027.it">contatti@vetrina2027.it</a> · <a href="privacy.html">Privacy</a></p>
+  <p><a class="pulsante" href="mailto:contatti@vetrina2027.it">Scrivimi via email</a> <a class="pulsante pulsante-whatsapp" href="https://wa.me/393791607767?text=Buongiorno%2C%20vorrei%20informazioni" target="_blank" rel="noopener">Contattami su WhatsApp</a></p>
+  <p><a href="privacy.html">Privacy</a></p>
 </footer>
 <script type="module" src="auth.js"></script>
+<script type="module" src="annunci.js"></script>
 
 <!-- RETE VETRINA -->
 <div style="background:#111111;color:#eeeeee;padding:18px 12px;text-align:center;font-family:Arial,sans-serif;font-size:14px;line-height:1.9">

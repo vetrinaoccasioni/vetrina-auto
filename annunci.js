@@ -1,0 +1,156 @@
+// Annunci degli utenti registrati di Vetrina Auto
+// (Firebase Firestore, raccolta condivisa "annunci").
+// - Ogni annuncio di questo sito porta il campo sito: "auto", così non si
+//   mescola con gli annunci degli altri siti.
+// - Solo gli utenti registrati possono pubblicare: il modulo (pubblica.html)
+//   è visibile solo dopo l'accesso; gli annunci entrano con stato "attesa"
+//   e vanno online solo dopo l'approvazione del gestore.
+// - Home: sezione "Annunci" con i soli annunci approvati di questo sito,
+//   filtrabili per categoria.
+// - Pagina account.html: elenco "I miei annunci" di questo sito con lo stato.
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+  getFirestore, collection, addDoc, query, where, limit,
+  getDocs, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const SITO = "auto";
+
+const cfg = window.FIREBASE_CONFIG || {};
+if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
+  const app = initializeApp(cfg);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  function ordina(lista){return lista.sort(function(x,y){return (((y.creato||{}).seconds)||0)-(((x.creato||{}).seconds)||0);});}
+  function esc(s) {
+    return String(s ?? "").replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+  }
+
+  // --- Home: vetrina annunci approvati di questo sito, con filtro categoria ---
+  const vetrina = document.getElementById("vetrina-annunci");
+  if (vetrina) {
+    const filtro = document.getElementById("filtro-categoria");
+    let annunci = [];
+
+    function mostra() {
+      const scelta = filtro ? filtro.value : "";
+      const daMostrare = scelta
+        ? annunci.filter((a) => a.categoria === scelta)
+        : annunci;
+      if (!daMostrare.length) {
+        vetrina.innerHTML = '<div class="segnaposto"><p><strong>' +
+          (scelta
+            ? "Nessun annuncio in questa categoria per ora."
+            : "Ancora nessun annuncio: il primo può essere il tuo!") +
+          '</strong></p><p>Registrati gratis e pubblica il tuo annuncio: vai alla pagina <a href="pubblica.html">Pubblica un annuncio</a>.</p></div>';
+        return;
+      }
+      let html = '<div class="griglia-categorie">';
+      daMostrare.forEach((a) => {
+        html += '<div class="riquadro"><h3>' + esc(a.titolo) + '</h3><p>' +
+          esc(a.descrizione) + '</p><p><strong>' + esc(a.prezzo) + '</strong> · ' +
+          esc(a.zona) + '</p><p><span class="etichetta-categoria">' +
+          esc(a.categoria) + '</span></p></div>';
+      });
+      vetrina.innerHTML = html + "</div>";
+    }
+
+    (async () => {
+      try {
+        const q = query(collection(db, "annunci"),
+          where("stato", "==", "approvato"), limit(60));
+        const snap = await getDocs(q);
+        snap.forEach((d) => {
+          const a = d.data();
+          if (a.sito === SITO) annunci.push(a);
+        });
+        ordina(annunci);
+        mostra();
+      } catch (e) {
+        vetrina.innerHTML = '<div class="segnaposto"><p>La vetrina degli annunci è appena partita: registrati gratis e pubblica il primo annuncio dalla pagina <a href="pubblica.html">Pubblica un annuncio</a>.</p></div>';
+      }
+    })();
+
+    if (filtro) filtro.addEventListener("change", mostra);
+  }
+
+  // --- Account: i miei annunci su questo sito ---
+  const miei = document.getElementById("miei-annunci");
+  if (miei) {
+    onAuthStateChanged(auth, async (u) => {
+      if (!u) { miei.innerHTML = ""; return; }
+      try {
+        const q = query(collection(db, "annunci"),
+          where("uid", "==", u.uid));
+        const snap = await getDocs(q);
+        const mieiAnnunci = [];
+        snap.forEach((d) => {
+          const a = d.data();
+          if (a.sito === SITO) mieiAnnunci.push(a);
+        });
+        ordina(mieiAnnunci);
+        if (!mieiAnnunci.length) {
+          miei.innerHTML = "<p>Non hai ancora inviato annunci su Vetrina Auto. <a href=\"pubblica.html\">Pubblica il primo</a>.</p>";
+          return;
+        }
+        let html = "<ul class='elenco'>";
+        mieiAnnunci.forEach((a) => {
+          const stato = a.stato === "approvato" ? "Pubblicato"
+            : a.stato === "attesa" ? "In attesa di approvazione" : a.stato;
+          html += "<li><strong>" + esc(a.titolo) + "</strong> (" +
+            esc(a.categoria) + ") — " + esc(stato) + "</li>";
+        });
+        miei.innerHTML = html + "</ul>";
+      } catch (e) {
+        miei.innerHTML = "<p>Impossibile caricare i tuoi annunci al momento.</p>";
+      }
+    });
+  }
+
+  // --- Pubblica: modulo riservato agli utenti registrati ---
+  const form = document.getElementById("form-annuncio");
+  if (form) {
+    const avviso = document.getElementById("avviso-login");
+    onAuthStateChanged(auth, (u) => {
+      if (u) {
+        form.style.display = "block";
+        if (avviso) avviso.style.display = "none";
+      } else {
+        form.style.display = "none";
+        if (avviso) avviso.style.display = "block";
+      }
+    });
+    form.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const u = auth.currentUser;
+      if (!u) return;
+      const msg = document.getElementById("annuncio-msg");
+      try {
+        await addDoc(collection(db, "annunci"), {
+          titolo: document.getElementById("an-titolo").value.trim(),
+          categoria: document.getElementById("an-categoria").value,
+          descrizione: document.getElementById("an-descrizione").value.trim(),
+          prezzo: document.getElementById("an-prezzo").value.trim(),
+          zona: document.getElementById("an-zona").value.trim(),
+          uid: u.uid,
+          email: u.email,
+          sito: SITO,
+          stato: "attesa",
+          creato: serverTimestamp()
+        });
+        form.reset();
+        msg.textContent = "Annuncio inviato! Lo pubblichiamo dopo una breve verifica del gestore.";
+        msg.className = "auth-msg ok";
+        msg.style.display = "block";
+      } catch (e) {
+        msg.textContent = "Invio non riuscito: riprova tra poco.";
+        msg.className = "auth-msg errore";
+        msg.style.display = "block";
+      }
+    });
+  }
+}
