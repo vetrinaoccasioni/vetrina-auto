@@ -47,17 +47,24 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
     const filtro = document.getElementById("filtro-categoria");
     let annunci = [];
 
+    function nascondiSezione() {
+      // Nessun annuncio da mostrare: la sezione annunci non compare proprio
+      // (niente riquadro vuoto). Torna visibile da sola quando c'è un annuncio.
+      vetrina.style.display = "none";
+      const wrap = filtro ? filtro.closest(".filtro-categoria") : null;
+      const titolo = wrap ? wrap.previousElementSibling : vetrina.previousElementSibling;
+      if (wrap) wrap.style.display = "none";
+      if (titolo && titolo.tagName === "H2") titolo.style.display = "none";
+    }
+
     function mostra() {
       const scelta = filtro ? filtro.value : "";
       const daMostrare = scelta
         ? annunci.filter((a) => a.categoria === scelta)
         : annunci;
       if (!daMostrare.length) {
-        vetrina.innerHTML = '<div class="segnaposto"><p><strong>' +
-          (scelta
-            ? "Nessun annuncio in questa categoria per ora."
-            : "Ancora nessun annuncio: il primo può essere il tuo!") +
-          '</strong></p><p>Registrati gratis e pubblica il tuo annuncio: vai alla pagina <a href="pubblica.html">Pubblica un annuncio</a>.</p></div>';
+        if (!annunci.length) { nascondiSezione(); return; }
+        vetrina.innerHTML = '<p style="text-align:center;color:#666">Nessun annuncio in questa categoria per ora.</p>';
         return;
       }
       let html = '<div class="griglia-categorie">';
@@ -82,7 +89,7 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
         ordina(annunci);
         mostra();
       } catch (e) {
-        vetrina.innerHTML = '<div class="segnaposto"><p>La vetrina degli annunci è appena partita: registrati gratis e pubblica il primo annuncio dalla pagina <a href="pubblica.html">Pubblica un annuncio</a>.</p></div>';
+        nascondiSezione();
       }
     })();
 
