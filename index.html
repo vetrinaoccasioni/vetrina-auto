@@ -3,25 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vetrina Auto — Annunci auto, moto e veicoli a Termini Imerese e in Sicilia</title>
-<meta name="description" content="Vetrina Auto: la vetrina degli annunci di auto, moto, furgoni e ricambi a Termini Imerese e in Sicilia. Pubblica gratis il tuo annuncio: lo mettiamo online noi, oppure registrati e segui tutto dal tuo account.">
+<title>Vetrina Auto — Annunci auto, moto e veicoli da tutta Italia</title>
+<meta name="description" content="Vetrina Auto: la vetrina degli annunci di auto, moto, furgoni e ricambi da tutta Italia. Pubblica gratis il tuo annuncio: lo mettiamo online noi, oppure registrati e segui tutto dal tuo account.">
 <link rel="manifest" href="manifest.webmanifest">
-  <meta name="theme-color" content="#1f4e79">
-  <link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#1f4e79">
+<link rel="stylesheet" href="style.css">
 <script src="firebase-config.js"></script>
-  <link rel="icon" type="image/webp" href="logo.webp">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Vetrina Auto — Annunci auto, moto e veicoli a Termini Imerese e in Sicilia">
-  <meta property="og:description" content="Vetrina Auto: la vetrina degli annunci di auto, moto, furgoni e ricambi a Termini Imerese e in Sicilia. Pubblica gratis il tuo annuncio: lo mettiamo online noi, oppure registrati e segui tutto dal tuo account.">
-  <meta property="og:url" content="https://vetrinaauto.space/">
-  <meta property="og:image" content="https://vetrinaauto.space/logo.webp">
-  <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/webp" href="logo.webp">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vetrina Auto — Annunci auto, moto e veicoli da tutta Italia">
+<meta property="og:description" content="Vetrina Auto: la vetrina degli annunci di auto, moto, furgoni e ricambi da tutta Italia. Pubblica gratis il tuo annuncio: lo mettiamo online noi, oppure registrati e segui tutto dal tuo account.">
+<meta property="og:url" content="https://vetrinaauto.space/">
+<meta property="og:image" content="https://vetrinaauto.space/logo.webp">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <header>
   <img src="logo.webp" alt="Logo Vetrina Auto" style="display:block;margin:10px auto;max-width:200px;height:auto">
   <p class="nome-sito">Vetrina Auto</p>
-  <p class="sottotitolo">Annunci di auto, moto e veicoli a Termini Imerese e in Sicilia</p>
+  <p class="sottotitolo">Annunci di auto, moto e veicoli da tutta Italia</p>
   <nav>
     <ul>
       <li><a href="index.html">Home</a></li>
@@ -31,70 +31,78 @@
     </ul>
   </nav>
 </header>
-<style>@media (display-mode: standalone){.installa-app{display:none!important}}</style>
-<!-- INSTALLA-APP -->
-<section class="installa-app" style="background:linear-gradient(135deg,#0a2547 0%,#1f4e79 55%,#0a2547 100%);color:#fff;text-align:center;padding:30px 16px;border-top:4px solid #f5a623;border-bottom:4px solid #f5a623">
-  <div style="display:inline-block;background:#f5a623;color:#0d2342;font-weight:800;letter-spacing:2px;border-radius:999px;padding:4px 16px;font-size:.85rem;margin-bottom:10px">APP UFFICIALE</div>
-  <h2 style="margin:0 0 8px;font-size:1.6rem;color:#ffc94d;text-shadow:0 2px 8px rgba(0,0,0,.45)">📱 Prova gratuitamente la nostra app</h2>
-  <p style="margin:0 auto 16px;max-width:560px">Installala sul tuo telefono: veloce, senza store, sempre a portata di tocco. <strong>La prossima potrebbe essere la tua</strong>: realizziamo app su misura per la tua attività.</p>
-  <button id="btn-installa-app" type="button" style="background:#f5a623;color:#14243e;border:0;border-radius:999px;padding:14px 30px;font-size:1.08rem;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)">Installa l'app gratis</button>
-  <p id="installa-app-hint" style="display:none;margin:14px auto 0;max-width:520px;font-size:.95rem">Per installarla: tocca il menu del browser (⋮ in alto a destra) e scegli «Installa app» oppure «Aggiungi a schermata Home».</p>
+<style>.marquee-va{overflow:hidden;white-space:nowrap;margin-top:16px;font-weight:700;font-size:1.05rem}.marquee-va span{display:inline-block;padding-left:100%;animation:scorri-va 15s linear infinite}@keyframes scorri-va{from{transform:translateX(0)}to{transform:translateX(-100%)}}</style>
+<!-- LE MIE APP GRATUITE -->
+<section class="installa-app" style="background:linear-gradient(135deg,#14181f 0%,#d52b1e 55%,#ff6a00 100%);color:#fff;text-align:center;padding:28px 16px;border-top:4px solid #f5a623;border-bottom:4px solid #f5a623">
+  <div style="display:inline-block;background:#ffb400;color:#14181f;font-weight:800;letter-spacing:2px;border-radius:999px;padding:4px 16px;font-size:.85rem;margin-bottom:10px">LE MIE APP GRATUITE</div>
+  <h2 style="margin:0 0 8px;font-size:1.6rem;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.45)">📲 Prova gratuitamente le mie app</h2>
+  <p style="margin:0 auto 16px;max-width:560px">Fatture, diario tratte, CV e centri sportivi: le app di Gianluca Bisesi, gratis per chi usa Vetrina Auto.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 auto 16px;max-width:640px">
+    <a href="https://fatture.gianlucabisesisocialmediamanager.space/" style="background:#fff;color:#14181f;border:2px solid #ffb400;border-radius:999px;padding:12px 16px;font-weight:700;text-decoration:none">🧾 Fatture</a>
+    <a href="https://diario.gianlucabisesisocialmediamanager.space/" style="background:#fff;color:#14181f;border:2px solid #ffb400;border-radius:999px;padding:12px 16px;font-weight:700;text-decoration:none">🚗 Diario Tratte</a>
+    <a href="https://cv.gianlucabisesisocialmediamanager.space/" style="background:#fff;color:#14181f;border:2px solid #ffb400;border-radius:999px;padding:12px 16px;font-weight:700;text-decoration:none">📄 Genera CV</a>
+    <a href="https://centri-sportivi.gianlucabisesisocialmediamanager.space/" style="background:#fff;color:#14181f;border:2px solid #ffb400;border-radius:999px;padding:12px 16px;font-weight:700;text-decoration:none">🏟️ Centri Sportivi</a>
+  </div>
+  <p style="margin:0 auto 16px"><a href="https://gianlucabisesisocialmediamanager.space/le-mie-app.html" style="display:inline-block;background:#ffb400;color:#14181f;border-radius:999px;padding:14px 30px;font-size:1.08rem;font-weight:800;text-decoration:none">SCOPRI LE ALTRE APP GRATUITE</a></p>
+  <div style="margin:18px auto 0;max-width:640px;background:#fff3c4;color:#3a2b00;border:2px solid #ffb400;border-radius:14px;padding:16px">
+    <p style="margin:0 0 10px;font-weight:700">🧪 Vuoi provare in anteprima la prossima app?</p>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfJTS2Oi8ita6qamXRVQevJ0YNheMk2NVEzEkaOAszwXXUfFA/viewform" style="display:inline-block;background:#ffb400;color:#14181f;border-radius:999px;padding:12px 22px;font-weight:800;text-decoration:none">🧪 Diventa tester — provala gratis in anteprima</a>
+  </div>
+  <div class="marquee-va"><span>Per te <span style="color:#ffe08a">l'app</span> sarà <span style="color:#ffb400">gratuita per sempre</span>, <span style="color:#ff8c42">in maniera illimitata.</span>&nbsp;&nbsp;•&nbsp;&nbsp;Per te l'app sarà gratuita per sempre, in maniera illimitata.</span></div>
 </section>
-<script src="installa-app.js"></script>
-
 <main>
-  <h1>La vetrina delle auto di Termini Imerese</h1>
-  <p>Benvenuto su <strong>Vetrina Auto</strong>: qui trovi annunci di auto, moto, furgoni e ricambi in vendita a Termini Imerese, in provincia di Palermo e in Sicilia. Vuoi vendere il tuo veicolo? Mandaci l'annuncio su Messenger o via email e lo pubblichiamo noi, <strong>gratis</strong>. Se ti registri, con lo stesso account accedi anche alla Vetrina Occasioni e all'area clienti dei nostri siti.</p>
+<h1>La vetrina delle auto di tutta Italia</h1>
+<p>Benvenuto su <strong>Vetrina Auto</strong>: qui trovi annunci di auto, moto, furgoni e ricambi in vendita da tutta Italia. Vuoi vendere il tuo veicolo? Mandaci l'annuncio su Messenger o via email e lo pubblichiamo noi, <strong>gratis</strong>. Se ti registri, con lo stesso account accedi anche alla Vetrina Occasioni e all'area clienti dei nostri siti.</p>
 
-  <h2>Categorie</h2>
-  <div class="griglia-categorie">
-    <div class="riquadro">
-      <h3>Auto usate</h3>
-      <p>Utilitarie, berline, SUV e familiari.</p>
-    </div>
-    <div class="riquadro">
-      <h3>Moto e scooter</h3>
-      <p>Due ruote per la città e per il tempo libero.</p>
-    </div>
-    <div class="riquadro">
-      <h3>Furgoni e veicoli da lavoro</h3>
-      <p>Veicoli commerciali e mezzi da lavoro.</p>
-    </div>
-    <div class="riquadro">
-      <h3>Ricambi e accessori</h3>
-      <p>Ricambi, pneumatici e accessori auto e moto.</p>
-    </div>
-  </div>
+<h2>Categorie</h2>
+<div class="griglia-categorie">
+<div class="riquadro">
+<h3>Auto usate</h3>
+<p>Utilitarie, berline, SUV e familiari.</p>
+</div>
+<div class="riquadro">
+<h3>Moto e scooter</h3>
+<p>Due ruote per la città e per il tempo libero.</p>
+</div>
+<div class="riquadro">
+<h3>Furgoni e veicoli da lavoro</h3>
+<p>Veicoli commerciali e mezzi da lavoro.</p>
+</div>
+<div class="riquadro">
+<h3>Ricambi e accessori</h3>
+<p>Ricambi, pneumatici e accessori auto e moto.</p>
+</div>
+</div>
 
-  <h2>Come funziona</h2>
-  <div class="passaggi">
-    <div class="passaggio">
-      <span class="numero">1</span>
-      <p><strong>Mandi l'annuncio</strong> su Messenger oppure con il bottone email in fondo alla pagina, con foto, descrizione, chilometraggio e prezzo. Se sei registrato, puoi anche pubblicarlo da solo dalla pagina <a href="pubblica.html">Pubblica un annuncio</a>.</p>
-    </div>
-    <div class="passaggio">
-      <span class="numero">2</span>
-      <p><strong>Lo pubblichiamo noi gratis</strong> su questa vetrina, dopo una breve verifica.</p>
-    </div>
-    <div class="passaggio">
-      <span class="numero">3</span>
-      <p><strong>Chi è interessato ti contatta</strong> su Messenger: trattativa e passaggio li gestisci tu, in zona.</p>
-    </div>
-  </div>
-  <p><a class="pulsante" href="pubblica.html">Pubblica il tuo annuncio</a></p>
+<h2>Come funziona</h2>
+<div class="passaggi">
+<div class="passaggio">
+<span class="numero">1</span>
+<p><strong>Mandi l'annuncio</strong> su Messenger oppure con il bottone email in fondo alla pagina, con foto, descrizione, chilometraggio e prezzo. Se sei registrato, puoi anche pubblicarlo da solo dalla pagina <a href="pubblica.html">Pubblica un annuncio</a>.</p>
+</div>
+<div class="passaggio">
+<span class="numero">2</span>
+<p><strong>Lo pubblichiamo noi gratis</strong> su questa vetrina, dopo una breve verifica.</p>
+</div>
+<div class="passaggio">
+<span class="numero">3</span>
+<p><strong>Chi è interessato ti contatta</strong> su Messenger: trattativa e passaggio li gestisci tu, direttamente con l'acquirente.</p>
+</div>
+</div>
+<p><a class="pulsante" href="pubblica.html">Pubblica il tuo annuncio</a></p>
 
-  <h2>Ultimi annunci</h2>
-  <div id="vetrina-annunci">
-  <div class="segnaposto">
-    <p><strong>Ancora nessun annuncio: il primo può essere il tuo!</strong></p>
-    <p>La vetrina è appena partita. Mandaci il tuo annuncio su Messenger o via email e lo pubblichiamo gratis: <a href="pubblica.html">scopri come fare</a>.</p>
-  </div>
-  </div>
+<h2>Ultimi annunci</h2>
+<div id="vetrina-annunci">
+<div class="segnaposto">
+<p><strong>Ancora nessun annuncio: il primo può essere il tuo!</strong></p>
+<p>La vetrina è appena partita. Mandaci il tuo annuncio su Messenger o via email e lo pubblichiamo gratis: <a href="pubblica.html">Scopri come fare</a>.</p>
+</div>
+</div>
 </main>
 <footer>
-  <p>Vetrina Auto — vetrina di annunci di veicoli gestita da Gianluca Bisesi, attività «Siti Web &amp; Social Media Manager» (<a href="https://www.vetrina2027.it" target="_blank" rel="noopener">www.vetrina2027.it</a>)</p>
-  <p><a class="pulsante" href="mailto:contatti@vetrina2027.it">Scrivimi via email</a> <a class="pulsante pulsante-whatsapp" href="https://wa.me/393791607767?text=Buongiorno%2C%20vorrei%20informazioni" target="_blank" rel="noopener">Contattami su WhatsApp</a></p>
-  <p><a href="privacy.html">Privacy</a></p>
+<p>Vetrina Auto – vetrina di annunci di veicoli gestita da Gianluca Bisesi, attività «Siti Web &amp; Social Media Manager» (<a href="https://www.vetrina2027.it" target="_blank" rel="noopener">www.vetrina2027.it</a>)</p>
+<p><a class="pulsante" href="mailto:contatti@vetrina2027.it">Scrivimi via email</a> <a class="pulsante pulsante-whatsapp" href="https://wa.me/393791607767?text=Buongiorno%2C%20vorrei%20informazioni" target="_blank" rel="noopener">Contattami su WhatsApp</a></p>
+<p><a href="privacy.html">Privacy</a></p>
 </footer>
 <script type="module" src="auth.js"></script>
 <script type="module" src="annunci.js"></script>
@@ -104,7 +112,6 @@
 <strong>La nostra rete</strong><br>
 <a href="https://vetrinaoccasioni.site/" style="color:#ffb400">Vetrina Occasioni</a> &middot;
 <a href="https://vetrinaauto.space/" style="color:#ffb400">Vetrina Auto</a> &middot;
-<a href="https://vetrinaterminiimerese.fun/" style="color:#ffb400">Vetrina Termini Imerese</a> &middot;
 <a href="https://gianlucabisesisocialmediamanager.space/" style="color:#ffb400">Gianluca Bisesi Social Media Manager</a> &middot;
 <a href="https://sitoa99.it/" style="color:#ffb400">Sito a 99€</a> &middot;
 <a href="https://www.vetrina2027.it/" style="color:#ffb400">Siti Web &amp; Social Media Manager</a>
@@ -112,9 +119,9 @@
 
 <script>
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function () {
-    navigator.serviceWorker.register("sw.js").catch(function () {});
-  });
+window.addEventListener("load", function () {
+ navigator.serviceWorker.register("sw.js").catch(function () {});
+});
 }
 </script>
 <script data-goatcounter="https://vetrinaauto.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
