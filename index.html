@@ -69,8 +69,16 @@
 <p>Veicoli commerciali e mezzi da lavoro.</p>
 </div>
 <div class="riquadro">
+<h3>Camper e caravan</h3>
+<p>Camper, roulotte e caravan.</p>
+</div>
+<div class="riquadro">
 <h3>Ricambi e accessori</h3>
 <p>Ricambi, pneumatici e accessori auto e moto.</p>
+</div>
+<div class="riquadro">
+<h3>Altri veicoli</h3>
+<p>Altri mezzi e veicoli speciali.</p>
 </div>
 </div>
 
@@ -92,6 +100,73 @@
 <p><a class="pulsante" href="pubblica.html">Pubblica il tuo annuncio</a></p>
 
 <h2>Ultimi annunci</h2>
+<div class="filtro-categoria">
+  <div class="cerca-box">
+    <span class="cerca-lente" aria-hidden="true">🔍</span>
+    <input type="search" id="ricerca-annunci" placeholder="Cerca modello o città…" aria-label="Cerca modello o città">
+  </div>
+  <label for="filtro-categoria">Categoria</label>
+  <select id="filtro-categoria">
+    <option value="">Tutte le categorie</option>
+    <option value="Auto">Auto</option>
+    <option value="Moto">Moto e scooter</option>
+    <option value="Furgoni e veicoli commerciali">Furgoni e veicoli commerciali</option>
+    <option value="Camper e caravan">Camper e caravan</option>
+    <option value="Ricambi e accessori">Ricambi e accessori</option>
+    <option value="Altri veicoli">Altri veicoli</option>
+  </select>
+  <details class="filtri-annunci">
+    <summary>Filtri</summary>
+    <div class="filtri-griglia">
+      <label>Marca
+        <input type="text" id="filtro-marca" placeholder="Es. Fiat">
+      </label>
+      <label>Modello
+        <input type="text" id="filtro-modello" placeholder="Es. Panda">
+      </label>
+      <label>Anno da
+        <input type="number" id="filtro-anno-da" min="1900" max="2026" placeholder="Es. 2018">
+      </label>
+      <label>Anno a
+        <input type="number" id="filtro-anno-a" min="1900" max="2026" placeholder="Es. 2023">
+      </label>
+      <label>Cilindrata max (cc)
+        <input type="number" id="filtro-cilindrata" min="0" placeholder="Es. 1500">
+      </label>
+      <label>Alimentazione
+        <select id="filtro-alimentazione">
+          <option value="">Tutte</option>
+          <option value="benzina">Benzina</option>
+          <option value="diesel">Diesel</option>
+          <option value="ibrida">Ibrida</option>
+          <option value="elettrica">Elettrica</option>
+          <option value="GPL">GPL</option>
+          <option value="metano">Metano</option>
+        </select>
+      </label>
+      <label>Cambio
+        <select id="filtro-cambio">
+          <option value="">Tutti</option>
+          <option value="manuale">Manuale</option>
+          <option value="automatico">Automatico</option>
+        </select>
+      </label>
+      <label>Chilometri max
+        <input type="number" id="filtro-km" min="0" placeholder="Es. 80000">
+      </label>
+      <label>Prezzo min (€)
+        <input type="number" id="filtro-prezzo-min" min="0" placeholder="Es. 3000">
+      </label>
+      <label>Prezzo max (€)
+        <input type="number" id="filtro-prezzo-max" min="0" placeholder="Es. 15000">
+      </label>
+      <label>Città
+        <input type="text" id="filtro-citta" placeholder="Es. Roma">
+      </label>
+    </div>
+    <p><button type="button" id="filtri-azzera" class="pulsante">Azzera filtri</button></p>
+  </details>
+</div>
 <div id="vetrina-annunci">
 <div class="segnaposto">
 <p><strong>Ancora nessun annuncio: il primo può essere il tuo!</strong></p>
