@@ -1,20 +1,20 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/webp" href="logo.webp">
-<title>Accedi o registrati — Vetrina Auto</title>
-<meta name="description" content="Registrati gratis a Vetrina Auto: un unico account per Vetrina Auto, Vetrina Occasioni Termini Imerese e l'area clienti di Siti Web & Social Media Manager.">
-<link rel="manifest" href="manifest.webmanifest">
+  <title>Accedi o registrati – Vetrina Auto</title>
+  <meta name="description" content="Registrati gratis a Vetrina Auto: un unico account per Vetrina Auto, Vetrina Occasioni e l'area clienti di Siti Web & Social Media Manager.">
+  <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#1f4e79">
   <link rel="stylesheet" href="style.css">
-<script src="firebase-config.js"></script>
+  <script src="firebase-config.js"></script>
 </head>
 <body>
 <header>
   <p class="nome-sito">Vetrina Auto</p>
-  <p class="sottotitolo">Annunci di auto, moto e veicoli a Termini Imerese e in Sicilia</p>
+  <p class="sottotitolo">Annunci di auto, moto e veicoli da tutta Italia</p>
   <nav>
     <ul>
       <li><a href="index.html">Home</a></li>
@@ -29,7 +29,7 @@
   <p id="auth-msg" class="auth-msg" style="display:none"></p>
 
   <div id="box-non-autenticato">
-    <p>Registrati gratis: il tuo account è <strong>unico per tutti i nostri siti</strong> — Vetrina Auto, Vetrina Occasioni Termini Imerese e l'area clienti di Siti Web &amp; Social Media Manager.</p>
+    <p>Registrati gratis: il tuo account è <strong>unico per tutti i nostri siti</strong> – Vetrina Auto, Vetrina Occasioni e l'area clienti di Siti Web &amp; Social Media Manager.</p>
 
     <div class="auth-griglia">
       <form id="form-accesso" class="auth-box">
@@ -67,7 +67,7 @@
   </div>
 </main>
 <footer>
-  <p>Vetrina Auto — vetrina di annunci di veicoli gestita da Gianluca Bisesi, attività «Siti Web &amp; Social Media Manager» (<a href="https://www.vetrina2027.it" target="_blank" rel="noopener">www.vetrina2027.it</a>)</p>
+  <p>Vetrina Auto – vetrina di annunci di veicoli gestita da Gianluca Bisesi, attività «Siti Web &amp; Social Media Manager» (<a href="https://www.vetrina2027.it" target="_blank" rel="noopener">www.vetrina2027.it</a>)</p>
   <p><a class="pulsante" href="mailto:contatti@vetrina2027.it">Scrivimi via email</a> <a class="pulsante pulsante-whatsapp" href="https://wa.me/393791607767?text=Buongiorno%2C%20vorrei%20informazioni" target="_blank" rel="noopener">Contattami su WhatsApp</a></p>
   <p><a href="privacy.html">Privacy</a></p>
 </footer>
@@ -79,7 +79,6 @@
 <strong>La nostra rete</strong><br>
 <a href="https://vetrinaoccasioni.site/" style="color:#ffb400">Vetrina Occasioni</a> &middot;
 <a href="https://vetrinaauto.space/" style="color:#ffb400">Vetrina Auto</a> &middot;
-<a href="https://vetrinaterminiimerese.fun/" style="color:#ffb400">Vetrina Termini Imerese</a> &middot;
 <a href="https://gianlucabisesisocialmediamanager.space/" style="color:#ffb400">Gianluca Bisesi Social Media Manager</a> &middot;
 <a href="https://sitoa99.it/" style="color:#ffb400">Sito a 99€</a> &middot;
 <a href="https://www.vetrina2027.it/" style="color:#ffb400">Siti Web &amp; Social Media Manager</a>
@@ -87,9 +86,9 @@
 
 <script>
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function () {
-    navigator.serviceWorker.register("sw.js").catch(function () {});
-  });
+window.addEventListener("load", function () {
+navigator.serviceWorker.register("sw.js").catch(function () {});
+});
 }
 </script>
 </body>
