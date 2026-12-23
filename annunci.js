@@ -6,7 +6,12 @@
 //   è visibile solo dopo l'accesso; gli annunci entrano con stato "attesa"
 //   e vanno online solo dopo l'approvazione del gestore.
 // - Home: sezione "Annunci" con i soli annunci approvati di questo sito,
-//   filtrabili per categoria.
+//   con ricerca immediata (modello o città) e filtri per categoria, marca,
+//   modello, anno, cilindrata, alimentazione, cambio, chilometri, prezzo
+//   e città. I filtri escludono solo gli annunci che hanno il dato diverso:
+//   un annuncio senza quel dato resta visibile.
+// - Il modulo di pubblicazione raccoglie anche marca, modello, anno,
+//   cilindrata, alimentazione, cambio e chilometri (facoltativi).
 // - Pagina account.html: elenco "I miei annunci" di questo sito con lo stato.
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -35,44 +40,96 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
     let h = '<img class="foto-annuncio" src="' + a.foto[0] + '" alt="Foto annuncio">';
     if (a.foto.length > 1) {
       h += '<div class="foto-mini">';
-      a.foto.slice(1).forEach((s) => { h += '<img src="' + s + '" alt="Foto annuncio">'; });
+      a.foto.slice(1).forEach(s => { h += '<img src="' + s + '" alt="Foto annuncio">'; });
       h += "</div>";
     }
     return h;
   }
 
-  // --- Home: vetrina annunci approvati di questo sito, con filtro categoria ---
+  // --- Home: vetrina annunci approvati di questo sito, con ricerca e filtri ---
   const vetrina = document.getElementById("vetrina-annunci");
   if (vetrina) {
     const filtro = document.getElementById("filtro-categoria");
     let annunci = [];
 
-    function nascondiSezione() {
-      // Nessun annuncio da mostrare: la sezione annunci non compare proprio
-      // (niente riquadro vuoto). Torna visibile da sola quando c'è un annuncio.
-      vetrina.style.display = "none";
-      const wrap = filtro ? filtro.closest(".filtro-categoria") : null;
-      const titolo = wrap ? wrap.previousElementSibling : vetrina.previousElementSibling;
-      if (wrap) wrap.style.display = "none";
-      if (titolo && titolo.tagName === "H2") titolo.style.display = "none";
+    function prezzoNum(a) {
+      const t = String(a.prezzo || "").replace(/[^\d.,]/g, "").replace(/\./g, "").replace(",", ".");
+      const n = parseFloat(t);
+      return isNaN(n) ? null : n;
+    }
+
+    function dettagliHtml(a) {
+      const parti = [];
+      const mm = [a.marca, a.modello].filter(Boolean).join(" ");
+      if (mm) parti.push(mm);
+      if (a.anno != null && a.anno !== "") parti.push(String(a.anno));
+      if (a.chilometri != null && a.chilometri !== "") parti.push(Number(a.chilometri).toLocaleString("it-IT") + " km");
+      if (a.cilindrata != null && a.cilindrata !== "") parti.push(Number(a.cilindrata).toLocaleString("it-IT") + " cc");
+      if (a.alimentazione) parti.push(a.alimentazione.charAt(0).toUpperCase() + a.alimentazione.slice(1));
+      if (a.cambio) parti.push(a.cambio.charAt(0).toUpperCase() + a.cambio.slice(1));
+      if (!parti.length) return "";
+      return '<p class="dettagli-annuncio">' + parti.map(esc).join(" · ") + "</p>";
     }
 
     function mostra() {
       const scelta = filtro ? filtro.value : "";
-      const daMostrare = scelta
-        ? annunci.filter((a) => a.categoria === scelta)
-        : annunci;
+      const val = (id) => {
+        const el = document.getElementById(id);
+        return el ? el.value.trim() : "";
+      };
+      const num = (id) => {
+        const v = val(id);
+        return v === "" ? null : Number(v);
+      };
+      const ricerca = val("ricerca-annunci").toLowerCase();
+      const fMarca = val("filtro-marca").toLowerCase();
+      const fModello = val("filtro-modello").toLowerCase();
+      const fAnnoDa = num("filtro-anno-da");
+      const fAnnoA = num("filtro-anno-a");
+      const fCil = num("filtro-cilindrata");
+      const fAlim = val("filtro-alimentazione");
+      const fCambio = val("filtro-cambio");
+      const fKm = num("filtro-km");
+      const fPrezzoMin = num("filtro-prezzo-min");
+      const fPrezzoMax = num("filtro-prezzo-max");
+      const fCitta = val("filtro-citta").toLowerCase();
+      const filtriAttivi = scelta || ricerca || fMarca || fModello || fAnnoDa !== null || fAnnoA !== null || fCil !== null || fAlim || fCambio || fKm !== null || fPrezzoMin !== null || fPrezzoMax !== null || fCitta;
+
+      const daMostrare = annunci.filter((a) => {
+        const cat = a.categoria === "Altro" ? "Altri veicoli" : a.categoria;
+        if (scelta && cat !== scelta) return false;
+        if (ricerca) {
+          const testo = [a.titolo, a.descrizione, a.zona, a.marca, a.modello, a.categoria].join(" ").toLowerCase();
+          if (!testo.includes(ricerca)) return false;
+        }
+        if (fMarca && a.marca && !String(a.marca).toLowerCase().includes(fMarca)) return false;
+        if (fModello && a.modello && !String(a.modello).toLowerCase().includes(fModello)) return false;
+        if (fAnnoDa !== null && a.anno != null && Number(a.anno) < fAnnoDa) return false;
+        if (fAnnoA !== null && a.anno != null && Number(a.anno) > fAnnoA) return false;
+        if (fCil !== null && a.cilindrata != null && Number(a.cilindrata) > fCil) return false;
+        if (fAlim && a.alimentazione && a.alimentazione !== fAlim) return false;
+        if (fCambio && a.cambio && a.cambio !== fCambio) return false;
+        if (fKm !== null && a.chilometri != null && Number(a.chilometri) > fKm) return false;
+        const p = prezzoNum(a);
+        if (fPrezzoMin !== null && p !== null && p < fPrezzoMin) return false;
+        if (fPrezzoMax !== null && p !== null && p > fPrezzoMax) return false;
+        if (fCitta && a.zona && !String(a.zona).toLowerCase().includes(fCitta)) return false;
+        return true;
+      });
+
       if (!daMostrare.length) {
-        if (!annunci.length) { nascondiSezione(); return; }
-        vetrina.innerHTML = '<p style="text-align:center;color:#666">Nessun annuncio in questa categoria per ora.</p>';
+        if (!annunci.length && !filtriAttivi) return;
+        vetrina.innerHTML = '<p style="text-align:center;color:#666">Nessun annuncio corrisponde ai criteri di ricerca.</p>';
         return;
       }
       let html = '<div class="griglia-categorie">';
       daMostrare.forEach((a) => {
-        html += '<div class="riquadro">' + fotoHtml(a) + '<h3>' + esc(a.titolo) + '</h3><p>' +
-          esc(a.descrizione) + '</p><p><strong>' + esc(a.prezzo) + '</strong> · ' +
+        const cat = a.categoria === "Altro" ? "Altri veicoli" : a.categoria;
+        html += '<div class="riquadro">' + fotoHtml(a) + '<h3>' + esc(a.titolo) + '</h3>' +
+          dettagliHtml(a) +
+          '<p>' + esc(a.descrizione) + '</p><p><strong>' + esc(a.prezzo) + '</strong> · ' +
           esc(a.zona) + '</p><p><span class="etichetta-categoria">' +
-          esc(a.categoria) + '</span></p></div>';
+          esc(cat) + '</span></p></div>';
       });
       vetrina.innerHTML = html + "</div>";
     }
@@ -89,11 +146,23 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
         ordina(annunci);
         mostra();
       } catch (e) {
-        nascondiSezione();
+        // Se il caricamento non riesce resta il segnaposto iniziale.
       }
     })();
 
-    if (filtro) filtro.addEventListener("change", mostra);
+    const controlliRicerca = ["ricerca-annunci", "filtro-categoria", "filtro-marca", "filtro-modello", "filtro-anno-da", "filtro-anno-a", "filtro-cilindrata", "filtro-alimentazione", "filtro-cambio", "filtro-km", "filtro-prezzo-min", "filtro-prezzo-max", "filtro-citta"];
+    controlliRicerca.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("input", mostra);
+    });
+    const azzera = document.getElementById("filtri-azzera");
+    if (azzera) azzera.addEventListener("click", () => {
+      controlliRicerca.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+      mostra();
+    });
   }
 
   // --- Account: i miei annunci su questo sito ---
@@ -120,7 +189,7 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
           const stato = a.stato === "approvato" ? "Pubblicato"
             : a.stato === "attesa" ? "In attesa di approvazione" : a.stato;
           html += "<li><strong>" + esc(a.titolo) + "</strong> (" +
-            esc(a.categoria) + ") — " + esc(stato) + "</li>";
+            esc(a.categoria) + ") – " + esc(stato) + "</li>";
         });
         miei.innerHTML = html + "</ul>";
       } catch (e) {
@@ -142,7 +211,7 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
         form.style.display = "none";
         if (avviso) {
           avviso.style.display = "block";
-          avviso.innerHTML = "<strong>Email da verificare.</strong> Per pubblicare devi prima verificare il tuo indirizzo: apri l'email di verifica che ti abbiamo inviato e clicca il link, poi ricarica questa pagina. " +
+          avviso.innerHTML = "<strong>Email da verificare.</strong> Per pubblicare devi prima verificare il tuo indirizzo: apri l'email di verifica che ti abbiamo inviato e clicca il link, poi ricarica questa pagina." +
             '<button type="button" id="btn-reinvia-verifica2" class="pulsante">Reinvia email di verifica</button>';
           const b = document.getElementById("btn-reinvia-verifica2");
           if (b) b.addEventListener("click", async () => {
@@ -158,7 +227,6 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
         if (avviso) { avviso.style.display = "block"; avviso.innerHTML = avvisoOriginale; }
       }
     });
-
     // --- Foto dell'annuncio: massimo 5, compresse e salvate nell'annuncio ---
     const inputFoto = document.getElementById("an-foto");
     let fotoPronte = [];
@@ -207,6 +275,24 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
         }
       });
     }
+
+    function testoCampo(id) {
+      const el = document.getElementById(id);
+      return el ? el.value.trim() : "";
+    }
+    function sceltaCampo(id) {
+      const el = document.getElementById(id);
+      return el ? el.value : "";
+    }
+    function numeroCampo(id) {
+      const el = document.getElementById(id);
+      if (!el) return null;
+      const v = el.value.trim();
+      if (v === "") return null;
+      const n = Number(v);
+      return isNaN(n) ? null : n;
+    }
+
     form.addEventListener("submit", async (ev) => {
       ev.preventDefault();
       const u = auth.currentUser;
@@ -216,6 +302,13 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
         await addDoc(collection(db, "annunci"), {
           titolo: document.getElementById("an-titolo").value.trim(),
           categoria: document.getElementById("an-categoria").value,
+          marca: testoCampo("an-marca"),
+          modello: testoCampo("an-modello"),
+          anno: numeroCampo("an-anno"),
+          cilindrata: numeroCampo("an-cilindrata"),
+          alimentazione: sceltaCampo("an-alimentazione"),
+          cambio: sceltaCampo("an-cambio"),
+          chilometri: numeroCampo("an-km"),
           descrizione: document.getElementById("an-descrizione").value.trim(),
           prezzo: document.getElementById("an-prezzo").value.trim(),
           zona: document.getElementById("an-zona").value.trim(),
