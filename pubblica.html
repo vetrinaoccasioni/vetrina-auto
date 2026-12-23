@@ -45,9 +45,43 @@
         <option value="Auto">Auto</option>
         <option value="Moto">Moto e scooter</option>
         <option value="Furgoni e veicoli commerciali">Furgoni e veicoli commerciali</option>
+        <option value="Camper e caravan">Camper e caravan</option>
         <option value="Ricambi e accessori">Ricambi e accessori</option>
-        <option value="Altro">Altro</option>
+        <option value="Altri veicoli">Altri veicoli</option>
       </select>
+    </label>
+    <label>Marca (facoltativa)
+      <input type="text" id="an-marca" maxlength="40" placeholder="Es. Fiat">
+    </label>
+    <label>Modello (facoltativo)
+      <input type="text" id="an-modello" maxlength="40" placeholder="Es. Panda">
+    </label>
+    <label>Anno (facoltativo)
+      <input type="number" id="an-anno" min="1900" max="2026" placeholder="Es. 2021">
+    </label>
+    <label>Cilindrata in cc (facoltativa)
+      <input type="number" id="an-cilindrata" min="0" max="10000" placeholder="Es. 1000">
+    </label>
+    <label>Alimentazione (facoltativa)
+      <select id="an-alimentazione">
+        <option value="">Non specificata</option>
+        <option value="benzina">Benzina</option>
+        <option value="diesel">Diesel</option>
+        <option value="ibrida">Ibrida</option>
+        <option value="elettrica">Elettrica</option>
+        <option value="GPL">GPL</option>
+        <option value="metano">Metano</option>
+      </select>
+    </label>
+    <label>Cambio (facoltativo)
+      <select id="an-cambio">
+        <option value="">Non specificato</option>
+        <option value="manuale">Manuale</option>
+        <option value="automatico">Automatico</option>
+      </select>
+    </label>
+    <label>Chilometri (facoltativo)
+      <input type="number" id="an-km" min="0" placeholder="Es. 45000">
     </label>
     <label>Descrizione
       <textarea id="an-descrizione" required rows="4" maxlength="600" placeholder="Marca, modello, anno, chilometri, condizioni, eventuali difetti"></textarea>
@@ -55,7 +89,7 @@
     <label>Prezzo
       <input type="text" id="an-prezzo" required maxlength="30" placeholder="Es. 6.900 € oppure Trattabile">
     </label>
-    <label>Zona
+    <label>Città
       <input type="text" id="an-zona" required maxlength="50" placeholder="Es. Roma">
     </label>
     <label>Foto dell'annuncio (fino a 5)
@@ -73,7 +107,7 @@
     <li><strong>Anno e chilometri</strong>: anno di immatricolazione e chilometraggio reale.</li>
     <li><strong>Condizioni</strong>: stato generale, tagliandi, eventuali difetti o lavori da fare.</li>
     <li><strong>Prezzo</strong>: il prezzo richiesto, oppure «trattabile».</li>
-    <li><strong>Zona</strong>: paese dove si trova il veicolo (es. Roma, Milano, Napoli).</li>
+    <li><strong>Città</strong>: città dove si trova il veicolo (es. Roma, Milano, Napoli).</li>
     <li><strong>Foto</strong>: foto reali e chiare del veicolo, fuori e dentro; più foto aiutano a vendere prima.</li>
   </ul>
 
