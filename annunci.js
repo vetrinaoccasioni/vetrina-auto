@@ -51,6 +51,7 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
   if (vetrina) {
     const filtro = document.getElementById("filtro-categoria");
     let annunci = [];
+    const segnapostoHtml = vetrina.innerHTML;
 
     function prezzoNum(a) {
       const t = String(a.prezzo || "").replace(/[^\d.,]/g, "").replace(/\./g, "").replace(",", ".");
@@ -118,7 +119,7 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
       });
 
       if (!daMostrare.length) {
-        if (!annunci.length && !filtriAttivi) return;
+        if (!annunci.length && !filtriAttivi) { vetrina.innerHTML = segnapostoHtml; return; }
         vetrina.innerHTML = '<p style="text-align:center;color:#666">Nessun annuncio corrisponde ai criteri di ricerca.</p>';
         return;
       }
