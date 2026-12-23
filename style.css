@@ -222,3 +222,94 @@ footer a { color: #ffd9ae; }
 /* Banner centrale lampeggiante dopo l'invio dell'annuncio */
 .banner-invio { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 999; background: #e6f4ea; color: #137333; border: 2px solid #34a853; border-radius: 14px; padding: 18px 22px; max-width: min(92vw, 480px); text-align: center; font-weight: 700; font-size: 1.05rem; box-shadow: 0 12px 40px rgba(0,0,0,.25); animation: lampeggia 0.8s ease-in-out infinite alternate; }
 @keyframes lampeggia { from { opacity: 1; } to { opacity: 0.5; } }
+
+/* Ricerca e filtri annunci (home) */
+.filtro-categoria {
+  max-width: 860px;
+  margin: 0 auto 1.2rem;
+  text-align: left;
+}
+.cerca-box {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #fff;
+  border: 2px solid var(--blu);
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  margin-bottom: 0.8rem;
+}
+.cerca-lente {
+  font-size: 1.3rem;
+  line-height: 1;
+}
+.cerca-box input {
+  flex: 1;
+  border: 0;
+  outline: none;
+  font: inherit;
+  font-size: 1.05rem;
+  background: transparent;
+  min-width: 0;
+}
+.filtro-categoria > label {
+  font-weight: 700;
+  display: block;
+  margin: 0.4rem 0 0.25rem;
+}
+.filtro-categoria select,
+.filtri-griglia input,
+.filtri-griglia select {
+  width: 100%;
+  font: inherit;
+  padding: 0.55rem 0.6rem;
+  border: 1px solid #b9c4cb;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--testo);
+  box-sizing: border-box;
+}
+.filtri-annunci {
+  margin-top: 0.8rem;
+  border: 1px solid #d5dde2;
+  border-radius: 12px;
+  padding: 0.6rem 0.9rem;
+  background: var(--grigio-chiaro);
+}
+.filtri-annunci summary {
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--blu);
+}
+.filtri-griglia {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.7rem;
+  margin-top: 0.8rem;
+}
+.filtri-griglia label {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--grigio);
+  display: block;
+}
+.filtri-griglia label input,
+.filtri-griglia label select {
+  margin-top: 0.25rem;
+}
+.filtri-annunci p {
+  margin: 0.9rem 0 0.2rem;
+}
+.etichetta-categoria {
+  display: inline-block;
+  background: var(--blu);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.15rem 0.7rem;
+}
+.dettagli-annuncio {
+  color: var(--grigio);
+  font-size: 0.95rem;
+}
