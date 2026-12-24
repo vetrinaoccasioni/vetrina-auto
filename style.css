@@ -233,3 +233,8 @@ section p,.section-lead,.lead{text-align:center}
 .promo-banner{text-align:center}
 .site-footer,.footer-inner{text-align:center}
 ul,ol{list-style-position:inside}
+
+/* Vetrina Auto: testata con header semplice (nome-sito/sottotitolo/nav) */
+header{text-align:center}
+header .nome-sito,header .sottotitolo{text-align:center;margin-left:auto;margin-right:auto}
+header nav ul{justify-content:center}
