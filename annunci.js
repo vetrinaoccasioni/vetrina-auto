@@ -123,14 +123,14 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
         vetrina.innerHTML = '<p style="text-align:center;color:#666">Nessun annuncio corrisponde ai criteri di ricerca.</p>';
         return;
       }
-      let html = '<div class="griglia-categorie">';
+      let html = '<div class="gann-grid">';
       daMostrare.forEach((a) => {
         const cat = a.categoria === "Altro" ? "Altri veicoli" : a.categoria;
-        html += '<div class="riquadro">' + fotoHtml(a) + '<h3>' + esc(a.titolo) + '</h3>' +
-          dettagliHtml(a) +
-          '<p>' + esc(a.descrizione) + '</p><p><strong>' + esc(a.prezzo) + '</strong> · ' +
+        html += '<div class="gann-card">' + fotoHtml(a) + '<div class="gann-body"><h3>' + esc(a.titolo) + '</h3>' +
+          '<div class="gann-spec">' + dettagliHtml(a) + '</div>' +
+          '<p class="gann-prezzo"><strong>' + esc(a.prezzo) + '</strong> · ' +
           esc(a.zona) + '</p><p><span class="etichetta-categoria">' +
-          esc(cat) + '</span></p></div>';
+          esc(cat) + '</span></p></div></div>';
       });
       vetrina.innerHTML = html + "</div>";
     }
