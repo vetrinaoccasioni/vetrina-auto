@@ -18,18 +18,46 @@
   <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-<header>
-  <img src="logo.webp" alt="Logo Vetrina Auto" style="display:block;margin:10px auto;max-width:200px;height:auto">
-  <p class="nome-sito">Vetrina Auto</p>
-  <p class="sottotitolo">Annunci di auto, moto e veicoli a Termini Imerese e in Sicilia</p>
-  <nav>
-    <ul>
+<style>
+.vah,.vah *{box-sizing:border-box}
+.vah{position:relative;overflow:hidden;background:linear-gradient(170deg,#0a0e14 0%,#182635 55%,#241016 100%);text-align:center;padding:34px 16px 0;color:#eef3f9}
+.vah::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(100deg,transparent 0 54px,rgba(255,255,255,.03) 54px 56px);animation:vahSpeed 1.4s linear infinite;pointer-events:none}
+@keyframes vahSpeed{from{background-position:0 0}to{background-position:80px 0}}
+.vah-beam{position:absolute;top:-40%;width:340px;height:340px;border-radius:50%;filter:blur(90px);opacity:.5;pointer-events:none}
+.vah-b1{background:#e5322d;left:-90px}.vah-b2{background:#f39c2c;right:-90px}
+.vah-in{position:relative;z-index:1}
+.vah-logo{display:inline-block;background:#fff;border-radius:18px;padding:10px 14px;position:relative;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.vah-logo::before{content:"";position:absolute;inset:-4px;border-radius:22px;background:conic-gradient(from var(--vah-a,0deg),#e5322d,#ffb400,#e5322d,#7a0d12,#e5322d);z-index:-1;animation:vahSpin 5s linear infinite}
+@property --vah-a{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes vahSpin{to{--vah-a:360deg}}
+.vah-logo img{display:block;max-width:190px;height:auto}
+.vah-nome{margin:16px 0 4px;font-size:clamp(30px,5vw,44px);font-weight:900;letter-spacing:.5px;background:linear-gradient(100deg,#fff 10%,#ff5a3c 40%,#ffb400 60%,#fff 90%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:vahShine 5.5s linear infinite}
+@keyframes vahShine{from{background-position:120% 0}to{background-position:-120% 0}}
+.vah-sotto{margin:0 0 20px;color:#b9c9de;font-size:clamp(14.5px,2vw,17px)}
+.vah-nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:0 0 22px;padding:0;list-style:none}
+.vah-nav a{display:inline-block;color:#e8eef7;text-decoration:none;font-weight:700;font-size:15.5px;padding:10px 20px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);transition:all .3s ease}
+.vah-nav a:hover{background:rgba(255,255,255,.18);transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.vah-nav a.vah-hot{background:linear-gradient(135deg,#e5322d,#c1272d);border-color:transparent;color:#fff;animation:vahBlink 1.15s ease-in-out infinite}
+@keyframes vahBlink{0%,100%{box-shadow:0 0 0 0 rgba(229,50,45,.55)}50%{box-shadow:0 0 22px 5px rgba(229,50,45,.75)}}
+.vah-marq{position:relative;z-index:1;border-top:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.35);overflow:hidden;padding:9px 0}
+.vah-track{display:inline-flex;gap:0;white-space:nowrap;animation:vahScroll 26s linear infinite;font-weight:800;letter-spacing:2.5px;font-size:13px;color:#ffb400}
+.vah-track span{padding:0 14px}
+@keyframes vahScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+</style>
+<header class="vah">
+  <span class="vah-beam vah-b1"></span><span class="vah-beam vah-b2"></span>
+  <div class="vah-in">
+    <span class="vah-logo"><img src="logo.webp" alt="Logo Vetrina Auto"></span>
+    <p class="vah-nome">Vetrina Auto</p>
+    <p class="vah-sotto">Annunci di auto, moto e veicoli a Termini Imerese e in Sicilia</p>
+    <nav><ul class="vah-nav">
       <li><a href="index.html">Home</a></li>
-      <li><a href="pubblica.html">Pubblica un annuncio</a></li>
+      <li><a class="vah-hot" href="pubblica.html">Pubblica un annuncio</a></li>
       <li><a href="privacy.html">Privacy</a></li>
       <li><a href="account.html" id="auth-link">Accedi</a></li>
-    </ul>
-  </nav>
+    </ul></nav>
+  </div>
+  <div class="vah-marq"><div class="vah-track"><span>AUTO USATE</span><span>•</span><span>MOTO E SCOOTER</span><span>•</span><span>FURGONI E VEICOLI DA LAVORO</span><span>•</span><span>CAMPER E CARAVAN</span><span>•</span><span>RICAMBI E ACCESSORI</span><span>•</span><span>PUBBLICAZIONE GRATUITA</span><span>•</span><span>AUTO USATE</span><span>•</span><span>MOTO E SCOOTER</span><span>•</span><span>FURGONI E VEICOLI DA LAVORO</span><span>•</span><span>CAMPER E CARAVAN</span><span>•</span><span>RICAMBI E ACCESSORI</span><span>•</span><span>PUBBLICAZIONE GRATUITA</span><span>•</span></div></div>
 </header>
 <style>@media (display-mode: standalone){.installa-app{display:none!important}}</style>
 
@@ -39,59 +67,85 @@
   <h1>La vetrina delle auto di Termini Imerese</h1>
   <p>Benvenuto su <strong>Vetrina Auto</strong>: qui trovi annunci di auto, moto, furgoni e ricambi in vendita a Termini Imerese, in provincia di Palermo e in Sicilia. Vuoi vendere il tuo veicolo? Mandaci l'annuncio su Messenger o via email e lo pubblichiamo noi, <strong>gratis</strong>. Se ti registri, con lo stesso account accedi anche alla Vetrina Occasioni e all'area clienti dei nostri siti.</p>
 
-  <h2>Categorie</h2>
-  <p style="text-align:center">Tocca una categoria e scegli la citt&agrave;: ti mostriamo gli annunci di quella zona, oppure di tutta Italia.</p>
-  <div class="griglia-categorie">
-    <a class="riquadro" href="categoria.html?categoria=Auto">
-      <h3>Auto usate</h3>
-      <p>Utilitarie, berline, SUV e familiari.</p>
-      <p style="margin-top:.5rem;color:var(--accento);font-weight:700">Vedi gli annunci &rsaquo;</p>
-    </a>
-    <a class="riquadro" href="categoria.html?categoria=Moto">
-      <h3>Moto e scooter</h3>
-      <p>Due ruote per la città e per il tempo libero.</p>
-      <p style="margin-top:.5rem;color:var(--accento);font-weight:700">Vedi gli annunci &rsaquo;</p>
-    </a>
-    <a class="riquadro" href="categoria.html?categoria=Furgoni%20e%20veicoli%20commerciali">
-      <h3>Furgoni e veicoli da lavoro</h3>
-      <p>Veicoli commerciali e mezzi da lavoro.</p>
-      <p style="margin-top:.5rem;color:var(--accento);font-weight:700">Vedi gli annunci &rsaquo;</p>
-    </a>
-    <a class="riquadro" href="categoria.html?categoria=Camper%20e%20caravan">
-      <h3>Camper e caravan</h3>
-      <p>Camper, roulotte e mezzi per le vacanze e il tempo libero.</p>
-      <p style="margin-top:.5rem;color:var(--accento);font-weight:700">Vedi gli annunci &rsaquo;</p>
-    </a>
-    <a class="riquadro" href="categoria.html?categoria=Ricambi%20e%20accessori">
-      <h3>Ricambi e accessori</h3>
-      <p>Ricambi, pneumatici e accessori auto e moto.</p>
-      <p style="margin-top:.5rem;color:var(--accento);font-weight:700">Vedi gli annunci &rsaquo;</p>
-    </a>
-    <a class="riquadro" href="categoria.html?categoria=Altri%20veicoli">
-      <h3>Altri veicoli</h3>
-      <p>Quad, minicar, mezzi speciali e altro ancora.</p>
-      <p style="margin-top:.5rem;color:var(--accento);font-weight:700">Vedi gli annunci &rsaquo;</p>
-    </a>
+  <style>
+.vau,.vau *{box-sizing:border-box}
+.vau{position:relative;overflow:hidden;background:linear-gradient(165deg,#0b0f16 0%,#16202e 60%,#1d0f0a 100%);color:#eef3f9;border-radius:22px;padding:40px 26px 44px;margin:26px auto;max-width:1120px}
+.vau::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 46px,rgba(255,255,255,.028) 46px 48px);animation:vauSpeed 1.6s linear infinite;pointer-events:none}
+@keyframes vauSpeed{from{background-position:0 0}to{background-position:68px 0}}
+.vau::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:#c1272d;filter:blur(130px);opacity:.35;top:-160px;right:-120px;pointer-events:none}
+.vau-in{position:relative;z-index:1}
+.vau-claim{text-align:center;margin:0 auto 8px;font-size:clamp(21px,3.4vw,30px);font-weight:800;color:#fff;max-width:760px;line-height:1.3}
+.vau-claim em{font-style:normal;background:linear-gradient(100deg,#ff5a3c,#ffb400);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vau-sub{text-align:center;color:#a9bedd;margin:0 auto 24px;max-width:640px;font-size:16px;line-height:1.55}
+.vau-cta{text-align:center;margin-bottom:40px}
+.vau-btn{display:inline-block;background:linear-gradient(135deg,#e5322d,#c1272d);color:#fff;font-weight:800;font-size:16.5px;padding:14px 30px;border-radius:999px;text-decoration:none;animation:vauBlink 1.15s ease-in-out infinite}
+@keyframes vauBlink{0%,100%{box-shadow:0 0 0 0 rgba(229,50,45,.55);transform:scale(1)}50%{box-shadow:0 0 26px 6px rgba(229,50,45,.7);transform:scale(1.045)}}
+.vau h2{color:#fff;text-align:center;margin:34px 0 6px;font-size:clamp(24px,3.6vw,33px)}
+.vau-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;perspective:1000px}
+.vau-card{position:relative;display:block;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.15);border-left:4px solid #e5322d;border-radius:16px;padding:20px;text-decoration:none;transition:box-shadow .3s ease;transform-style:preserve-3d;min-width:0}
+.vau-card:hover{box-shadow:0 16px 34px rgba(0,0,0,.5),0 0 20px -4px rgba(229,50,45,.8)}
+.vau-ico{font-size:27px;display:block;margin-bottom:9px}
+.vau-card h3{margin:0 0 6px;font-size:18px;color:#fff}
+.vau-card p{margin:0 0 10px;font-size:14px;line-height:1.55;color:#a9bedd}
+.vau-go{font-size:13.5px;font-weight:800;color:#ff7a45}
+.vau-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.vau-step{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:22px;min-width:0}
+.vau-num{display:inline-flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,#ff5a3c,#c1272d);color:#fff;font-size:22px;font-weight:900;margin-bottom:12px;box-shadow:0 0 18px -2px rgba(229,50,45,.85)}
+.vau-step p{margin:0;font-size:15px;line-height:1.6;color:#c9d8f2}
+.vau-step strong{color:#fff}
+.vau-step a{color:#ffb400}
+.vau-anim .vau-rev{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.vau-anim.vau-in .vau-rev{opacity:1;transform:none}
+@media(max-width:860px){.vau-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.vau-steps{grid-template-columns:1fr}}
+@media(max-width:520px){.vau-grid{grid-template-columns:1fr}.vau{padding:30px 16px 34px}}
+</style>
+<div class="vau" id="vau-main">
+  <div class="vau-in">
+    <p class="vau-claim">La strada giusta per la tua prossima <em>auto</em> — o per vendere la tua.</p>
+    <p class="vau-sub">Auto, moto, furgoni, camper e ricambi a Termini Imerese e in tutta la Sicilia: annunci veri, controllati uno a uno.</p>
+    <div class="vau-cta"><a class="vau-btn" href="pubblica.html">🚗 Pubblica il tuo annuncio gratis</a></div>
+    <h2>Categorie</h2>
+    <p class="vau-sub">Tocca una categoria e scegli la città: ti mostriamo gli annunci di quella zona, oppure di tutta Italia.</p>
+    <div class="vau-grid">
+      <a class="vau-card" href="categoria.html?categoria=Auto"><span class="vau-ico">🚗</span><h3>Auto usate</h3><p>Utilitarie, berline, SUV e familiari.</p><span class="vau-go">Vedi gli annunci &rsaquo;</span></a>
+      <a class="vau-card" href="categoria.html?categoria=Moto"><span class="vau-ico">🏍️</span><h3>Moto e scooter</h3><p>Due ruote per la città e per il tempo libero.</p><span class="vau-go">Vedi gli annunci &rsaquo;</span></a>
+      <a class="vau-card" href="categoria.html?categoria=Furgoni%20e%20veicoli%20commerciali"><span class="vau-ico">🚐</span><h3>Furgoni e veicoli da lavoro</h3><p>Veicoli commerciali e mezzi da lavoro.</p><span class="vau-go">Vedi gli annunci &rsaquo;</span></a>
+      <a class="vau-card" href="categoria.html?categoria=Camper%20e%20caravan"><span class="vau-ico">🏕️</span><h3>Camper e caravan</h3><p>Camper, roulotte e mezzi per le vacanze e il tempo libero.</p><span class="vau-go">Vedi gli annunci &rsaquo;</span></a>
+      <a class="vau-card" href="categoria.html?categoria=Ricambi%20e%20accessori"><span class="vau-ico">🔧</span><h3>Ricambi e accessori</h3><p>Ricambi, pneumatici e accessori auto e moto.</p><span class="vau-go">Vedi gli annunci &rsaquo;</span></a>
+      <a class="vau-card" href="categoria.html?categoria=Altri%20veicoli"><span class="vau-ico">🚙</span><h3>Altri veicoli</h3><p>Quad, minicar, mezzi speciali e altro ancora.</p><span class="vau-go">Vedi gli annunci &rsaquo;</span></a>
+    </div>
+    <h2>Come funziona</h2>
+    <div class="vau-steps">
+      <div class="vau-step vau-rev"><span class="vau-num">1</span><p><strong>Mandi l'annuncio</strong> su Messenger oppure con il bottone email in fondo alla pagina, con foto, descrizione, chilometraggio e prezzo. Se sei registrato, puoi anche pubblicarlo da solo dalla pagina <a href="pubblica.html">Pubblica un annuncio</a>.</p></div>
+      <div class="vau-step vau-rev"><span class="vau-num">2</span><p><strong>Lo pubblichiamo noi gratis</strong> su questa vetrina, dopo una breve verifica.</p></div>
+      <div class="vau-step vau-rev"><span class="vau-num">3</span><p><strong>Chi è interessato ti contatta</strong> su Messenger: trattativa e passaggio li gestisci tu, in zona.</p></div>
+    </div>
+    <div class="vau-cta" style="margin:26px 0 0"><a class="vau-btn" href="pubblica.html">Pubblica il tuo annuncio</a></div>
   </div>
+</div>
+<script>
+(function(){var w=document.getElementById('vau-main');if(!w)return;w.classList.add('vau-anim');
+document.querySelectorAll('.vau-card').forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5;var y=(e.clientY-r.top)/r.height-.5;c.style.transform='rotateY('+(x*9)+'deg) rotateX('+(-y*9)+'deg) translateY(-4px)';});c.addEventListener('mouseleave',function(){c.style.transform='';});});
+if(!('IntersectionObserver' in window)){w.classList.add('vau-in');return;}
+var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){w.classList.add('vau-in');io.disconnect();}},{threshold:.05});io.observe(w);})();
+</script>
 
-  <h2>Come funziona</h2>
-  <div class="passaggi">
-    <div class="passaggio">
-      <span class="numero">1</span>
-      <p><strong>Mandi l'annuncio</strong> su Messenger oppure con il bottone email in fondo alla pagina, con foto, descrizione, chilometraggio e prezzo. Se sei registrato, puoi anche pubblicarlo da solo dalla pagina <a href="pubblica.html">Pubblica un annuncio</a>.</p>
-    </div>
-    <div class="passaggio">
-      <span class="numero">2</span>
-      <p><strong>Lo pubblichiamo noi gratis</strong> su questa vetrina, dopo una breve verifica.</p>
-    </div>
-    <div class="passaggio">
-      <span class="numero">3</span>
-      <p><strong>Chi è interessato ti contatta</strong> su Messenger: trattativa e passaggio li gestisci tu, in zona.</p>
-    </div>
-  </div>
-  <p><a class="pulsante" href="pubblica.html">Pubblica il tuo annuncio</a></p>
-
-  <h2>Ultimi annunci</h2>
+  <style>
+/* Annunci compatti stile gallery (metà misura) — regola Gianluca 26/12/2026 */
+.gann-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+.gann-card{background:#fff;border:1px solid #e3e9f2;border-radius:12px;overflow:hidden;box-shadow:0 4px 12px rgba(20,40,70,.07);transition:transform .25s ease,box-shadow .25s ease}
+.gann-card:hover{transform:translateY(-4px);box-shadow:0 10px 22px rgba(20,40,70,.14)}
+.gann-card .foto-annuncio{width:100%;height:96px;object-fit:cover;display:block}
+.gann-card .foto-mini{display:flex;gap:4px;padding:4px 6px 0}
+.gann-card .foto-mini img{width:30px;height:22px;object-fit:cover;border-radius:4px}
+.gann-body{padding:8px 10px 10px}
+.gann-body h3{margin:0 0 4px;font-size:13.5px;line-height:1.35;color:#1f4e79;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gann-spec{font-size:11px;color:#667;line-height:1.4;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:4px}
+.gann-spec p{margin:0;font-size:11px}
+.gann-prezzo{margin:0 0 5px;font-size:12.5px;color:#445}
+.gann-body .etichetta-categoria{font-size:10.5px;padding:2px 8px}
+</style>
+<h2>Ultimi annunci</h2>
   <div id="vetrina-annunci">
   <div class="segnaposto">
     <p><strong>Ancora nessun annuncio: il primo può essere il tuo!</strong></p>
@@ -100,46 +154,14 @@
   </div>
 </main>
 
-<!-- BANNER OPPORTUNITA (approvati da Gianluca il 24/12/2026) -->
-<div style="max-width:900px;margin:26px auto;padding:0 16px">
-  <a href="https://web.satispay.com/promocode/289ca38e-bb15-440d-ae0c-bcb210de883a" target="_blank" rel="noopener sponsored" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;background:linear-gradient(135deg,#ff3d2e,#e01e14);border-radius:18px;padding:20px 26px;text-decoration:none;animation:gbSatispayPulse 1.6s ease-in-out infinite">
-    <span style="display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;background:#ffffff;border-radius:16px;font-family:'Poppins',Arial,sans-serif;font-weight:900;font-size:2rem;color:#e01e14">S</span>
-    <span style="flex:1 1 260px;text-align:left">
-      <span style="display:block;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.45rem;color:#ffffff;line-height:1.2">Non hai ancora Satispay?</span>
-      <span style="display:block;font-family:'Nunito',Arial,sans-serif;font-size:1.05rem;color:#ffe9e7;margin-top:2px">Scarica l'app dal nostro link e ottieni <strong>5&euro; di benvenuto</strong></span>
-    </span>
-    <span style="display:inline-block;background:#ffffff;color:#e01e14;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.1rem;padding:13px 24px;border-radius:999px;animation:gbBtnBlink 1.1s ease-in-out infinite">Scarica ora</span>
-  </a>
-</div>
-<style>@keyframes gbSatispayPulse{0%,100%{box-shadow:0 10px 26px rgba(224,30,20,.45)}50%{box-shadow:0 0 0 6px rgba(255,61,46,.35),0 0 38px 12px rgba(255,61,46,.55)}}</style>
-
-<div style="max-width:900px;margin:0 auto 26px;padding:0 16px">
-  <a href="https://revolut.com/referral/?referral-code=bisesig!DEC1-26-AR&geo-redirect" target="_blank" rel="noopener sponsored" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;background:linear-gradient(135deg,#15181d,#000000);border:2px solid #2c313a;border-radius:18px;padding:20px 26px;text-decoration:none;animation:gbRevolutPulse 1.6s ease-in-out infinite">
-    <span style="display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;background:#ffffff;border-radius:16px;font-family:'Poppins',Arial,sans-serif;font-weight:900;font-size:2rem;color:#000000">R</span>
-    <span style="flex:1 1 260px;text-align:left">
-      <span style="display:block;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.45rem;color:#ffffff;line-height:1.2">Non hai ancora Revolut?</span>
-      <span style="display:block;font-family:'Nunito',Arial,sans-serif;font-size:1.05rem;color:#c9d1d9;margin-top:2px">Unisciti a oltre <strong>80 milioni di utenti</strong>: scarica l'app dal nostro link</span>
-    </span>
-    <span style="display:inline-block;background:#ffffff;color:#000000;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.1rem;padding:13px 24px;border-radius:999px;animation:gbBtnBlink 1.1s ease-in-out infinite">Scarica ora</span>
-  </a>
-</div>
-<style>@keyframes gbRevolutPulse{0%,100%{box-shadow:0 10px 26px rgba(0,0,0,.5)}50%{box-shadow:0 0 0 6px rgba(255,255,255,.28),0 0 38px 12px rgba(255,255,255,.35)}}</style>
-
-<div style="max-width:900px;margin:0 auto 26px;padding:0 16px">
-  <a href="https://business.revolut.com/signup?promo=C2B-DEC2-26-AR-H1&ext=bisesig&context=C2B_REFERRAL" target="_blank" rel="noopener sponsored" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;background:linear-gradient(135deg,#0a1e3f,#04122b);border:2px solid #1d3f74;border-radius:18px;padding:20px 26px;text-decoration:none;animation:gbRevBizPulse 1.6s ease-in-out infinite">
-    <span style="display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;background:#ffffff;border-radius:16px;font-family:'Poppins',Arial,sans-serif;font-weight:900;font-size:2rem;color:#0a1e3f">R</span>
-    <span style="flex:1 1 260px;text-align:left">
-      <span style="display:block;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.45rem;color:#ffffff;line-height:1.2">Hai un'azienda? Prova Revolut Business</span>
-      <span style="display:block;font-family:'Nunito',Arial,sans-serif;font-size:1.05rem;color:#bcd2f5;margin-top:2px">Il conto business semplice e veloce per pagamenti e spese: <strong>aprilo dal nostro link</strong></span>
-    </span>
-    <span style="display:inline-block;background:#4da3ff;color:#04122b;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.1rem;padding:13px 24px;border-radius:999px;animation:gbBtnBlink 1.1s ease-in-out infinite">Apri il conto</span>
-  </a>
-</div>
-<style>@keyframes gbRevBizPulse{0%,100%{box-shadow:0 10px 26px rgba(4,18,43,.5)}50%{box-shadow:0 0 0 6px rgba(77,163,255,.30),0 0 38px 12px rgba(77,163,255,.40)}}</style> <div style="max-width:900px;margin:0 auto 26px;padding:0 16px">   <a href="https://www.vetrina2027.it/vetrina-duo.html" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;background:linear-gradient(120deg,#6e5514,#c9a227 55%,#a8841c);border:2px solid #8a6d1f;border-radius:18px;padding:20px 26px;text-decoration:none;animation:gbDuoPulse 1.6s ease-in-out infinite">     <span style="display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;background:#3a2c07;border-radius:16px;font-family:'Poppins',Arial,sans-serif;font-weight:900;font-size:1.5rem;color:#f5d76e">VD</span>     <span style="flex:1 1 260px;text-align:left">       <span style="display:block;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.45rem;color:#ffffff;line-height:1.2">Nuova iniziativa: VETRINA DUO</span>       <span style="display:block;font-family:'Nunito',Arial,sans-serif;font-size:1.05rem;color:#fff8e1;margin-top:2px">La card sconti del territorio: fino al <strong>-50%</strong> e <strong>2x1</strong> per chi va in due. Card <strong>4,99 euro/anno</strong>, accredito <strong>gratuito</strong> per le attivita. Attiva da <strong>febbraio 2027</strong>: entra nel giro!</span>     </span>     <span style="display:inline-block;background:#3a2c07;color:#f5d76e;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.1rem;padding:13px 24px;border-radius:999px;animation:gbBtnBlink 1.1s ease-in-out infinite">Scopri di piu</span>   </a> </div> <style>@keyframes gbDuoPulse{0%,100%{box-shadow:0 10px 26px rgba(160,125,20,.45)}50%{box-shadow:0 0 0 6px rgba(201,162,39,.35),0 0 38px 12px rgba(201,162,39,.55)}}</style>
 <footer>
   <p>Vetrina Auto — vetrina di annunci di veicoli gestita da Gianluca Bisesi, attività «Siti Web &amp; Social Media Manager»</p>
   <p><a class="pulsante" href="mailto:contatti@vetrina2027.it">Scrivimi via email</a> <a class="pulsante pulsante-whatsapp" href="https://wa.me/393791607767?text=Buongiorno%2C%20vorrei%20informazioni" target="_blank" rel="noopener">Contattami su WhatsApp</a></p>
   <p><a href="privacy.html">Privacy</a></p>
+<p style="text-align:center;margin:10px 0 0"><span id="contatore-visite" style="display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:6px 16px;font-size:.95rem">👁️ Visite: <strong id="contatore-visite-num">…</strong></span></p>
+<script>
+fetch('https://vetrinaauto.goatcounter.com/counter/%2F.json').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){var n=(d&&d.count)||'';var el=document.getElementById('contatore-visite-num');if(el&&n)el.textContent=n;else{var w=document.getElementById('contatore-visite');if(w)w.style.display='none';}}).catch(function(){var w=document.getElementById('contatore-visite');if(w)w.style.display='none';});
+</script>
 </footer>
 <script type="module" src="auth.js"></script>
 <script type="module" src="annunci.js"></script>
