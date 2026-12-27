@@ -246,7 +246,7 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
         form.style.display = "block";
         if (avviso) avviso.style.display = "none";
       } else if (u) {
-        form.style.display = "none";
+        form.style.display = "block";
         if (avviso) {
           avviso.style.display = "block";
           avviso.innerHTML = "<strong>Email da verificare.</strong> Per pubblicare devi prima verificare il tuo indirizzo: apri l'email di verifica che ti abbiamo inviato e clicca il link, poi ricarica questa pagina." +
@@ -261,8 +261,8 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
           });
         }
       } else {
-        form.style.display = "none";
-        if (avviso) { avviso.style.display = "block"; avviso.innerHTML = avvisoOriginale; }
+        form.style.display = "block";
+        if (avviso) { avviso.style.display = "none"; }
       }
     });
     // --- Foto dell'annuncio: massimo 5, compresse e salvate nell'annuncio ---
@@ -331,10 +331,25 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
       return isNaN(n) ? null : n;
     }
 
+    function bannerRegistrazione() {
+      if (document.getElementById("banner-registrazione")) return;
+      const b = document.createElement("div");
+      b.id = "banner-registrazione";
+      b.setAttribute("role", "alert");
+      b.style.cssText = "position:fixed;inset:0;background:rgba(6,20,40,.85);display:flex;align-items:center;justify-content:center;z-index:99999;padding:18px";
+      b.innerHTML = "<div style=\"background:#fff;border:3px solid #c9a227;border-radius:18px;max-width:520px;width:100%;padding:30px 26px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.45)\">" +
+        "<p style=\"font-size:1.45rem;font-weight:900;color:#b03a2e;margin:0 0 10px;line-height:1.3\">DEVI PRIMA REGISTRARTI PER PUBBLICARE GRATUITAMENTE</p>" +
+        "<p style=\"font-size:1.05rem;font-weight:700;color:#20303f;margin:0 0 16px\">NON POSSIAMO ACCETTARE I SUOI CONTENUTI</p>" +
+        "<p style=\"font-size:.95rem;color:#445;margin:0 0 18px\">La registrazione e gratuita e richiede un minuto. Ti portiamo subito alla pagina di registrazione...</p>" +
+        "<a href=\"account.html\" style=\"display:inline-block;background:linear-gradient(180deg,#f5c542,#d9a41c);color:#20303f;border:2px solid #c9a227;border-radius:999px;padding:11px 30px;font-weight:900;font-size:1rem;text-decoration:none\">REGISTRATI ORA</a></div>";
+      document.body.appendChild(b);
+      setTimeout(() => { window.location.href = "account.html"; }, 4000);
+    }
     form.addEventListener("submit", async (ev) => {
       ev.preventDefault();
       const u = auth.currentUser;
-      if (!u || !u.emailVerified) return;
+      if (!u) { bannerRegistrazione(); return; }
+      if (!u.emailVerified) { if (avviso) { avviso.style.display = "block"; avviso.scrollIntoView({ behavior: "smooth", block: "center" }); } return; }
       const msg = document.getElementById("annuncio-msg");
       try {
         await addDoc(collection(db, "annunci"), {
