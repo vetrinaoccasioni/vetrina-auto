@@ -20,6 +20,11 @@
 <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://vetrinaauto.space/og-image.png">
+<style id="protezione-copia">
+/* Protezione contenuti dalla copia (deterrente) */
+html,body{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
+img{-webkit-user-drag:none!important;user-drag:none!important}
+</style>
 </head>
 <body>
 <style>
@@ -163,6 +168,206 @@ var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){w.classList.
 .gann-body .etichetta-categoria{font-size:10.5px;padding:2px 8px}
 </style>
 <h2>Ultimi annunci</h2>
+<style>
+.filtri-annunci { margin: 1rem auto; max-width: 980px; background:#f7fafc; border:1.5px solid #d7e3ee; border-radius:14px; padding:14px 16px; }
+.filtri-griglia { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px 14px; align-items:end; }
+.filtri-griglia label { display:flex; flex-direction:column; gap:4px; font-weight:600; font-size:.92rem; text-align:left; }
+.filtri-griglia input, .filtri-griglia select { padding:9px 10px; border:1.5px solid #b9c6d2; border-radius:9px; font-size:.95rem; background:#fff; width:100%; box-sizing:border-box; }
+.filtri-griglia .filtri-check { flex-direction:row; align-items:center; gap:8px; padding-bottom:10px; }
+.filtri-esito { text-align:center; margin:10px 0 0; color:#445; font-size:.92rem; }
+.filtri-reset { margin-left:10px; background:#fff; border:1.5px solid #b9c6d2; border-radius:999px; padding:5px 14px; font-weight:700; cursor:pointer; }
+</style>
+<div class="filtri-annunci">
+    <div class="filtri-griglia">
+      <label>Cosa cerchi?
+        <input type="search" id="ricerca-annunci" placeholder="Es. Panda, scooter, furgone…">
+      </label>
+      <label>Categoria
+        <select id="filtro-categoria">
+          <option value="">Tutte le categorie</option>
+          <option value="Auto">Auto</option>
+          <option value="Moto">Moto</option>
+          <option value="Furgoni e veicoli commerciali">Furgoni e veicoli commerciali</option>
+          <option value="Ricambi e accessori">Ricambi e accessori</option>
+          <option value="Altri veicoli">Altri veicoli</option>
+        </select>
+      </label>
+      <label>Dove (provincia)
+        <select id="filtro-provincia">
+      <option value="">Tutte le province</option>
+      <option value="Agrigento">Agrigento</option>
+      <option value="Alessandria">Alessandria</option>
+      <option value="Ancona">Ancona</option>
+      <option value="Aosta">Aosta</option>
+      <option value="Arezzo">Arezzo</option>
+      <option value="Ascoli Piceno">Ascoli Piceno</option>
+      <option value="Asti">Asti</option>
+      <option value="Avellino">Avellino</option>
+      <option value="Bari">Bari</option>
+      <option value="Barletta-Andria-Trani">Barletta-Andria-Trani</option>
+      <option value="Belluno">Belluno</option>
+      <option value="Benevento">Benevento</option>
+      <option value="Bergamo">Bergamo</option>
+      <option value="Biella">Biella</option>
+      <option value="Bologna">Bologna</option>
+      <option value="Bolzano">Bolzano</option>
+      <option value="Brescia">Brescia</option>
+      <option value="Brindisi">Brindisi</option>
+      <option value="Cagliari">Cagliari</option>
+      <option value="Caltanissetta">Caltanissetta</option>
+      <option value="Campobasso">Campobasso</option>
+      <option value="Caserta">Caserta</option>
+      <option value="Catania">Catania</option>
+      <option value="Catanzaro">Catanzaro</option>
+      <option value="Chieti">Chieti</option>
+      <option value="Como">Como</option>
+      <option value="Cosenza">Cosenza</option>
+      <option value="Cremona">Cremona</option>
+      <option value="Crotone">Crotone</option>
+      <option value="Cuneo">Cuneo</option>
+      <option value="Enna">Enna</option>
+      <option value="Fermo">Fermo</option>
+      <option value="Ferrara">Ferrara</option>
+      <option value="Firenze">Firenze</option>
+      <option value="Foggia">Foggia</option>
+      <option value="Forlì-Cesena">Forlì-Cesena</option>
+      <option value="Frosinone">Frosinone</option>
+      <option value="Genova">Genova</option>
+      <option value="Gorizia">Gorizia</option>
+      <option value="Grosseto">Grosseto</option>
+      <option value="Imperia">Imperia</option>
+      <option value="Isernia">Isernia</option>
+      <option value="La Spezia">La Spezia</option>
+      <option value="L'Aquila">L'Aquila</option>
+      <option value="Latina">Latina</option>
+      <option value="Lecce">Lecce</option>
+      <option value="Lecco">Lecco</option>
+      <option value="Livorno">Livorno</option>
+      <option value="Lodi">Lodi</option>
+      <option value="Lucca">Lucca</option>
+      <option value="Macerata">Macerata</option>
+      <option value="Mantova">Mantova</option>
+      <option value="Massa-Carrara">Massa-Carrara</option>
+      <option value="Matera">Matera</option>
+      <option value="Messina">Messina</option>
+      <option value="Milano">Milano</option>
+      <option value="Modena">Modena</option>
+      <option value="Monza e della Brianza">Monza e della Brianza</option>
+      <option value="Napoli">Napoli</option>
+      <option value="Novara">Novara</option>
+      <option value="Nuoro">Nuoro</option>
+      <option value="Oristano">Oristano</option>
+      <option value="Padova">Padova</option>
+      <option value="Palermo">Palermo</option>
+      <option value="Parma">Parma</option>
+      <option value="Pavia">Pavia</option>
+      <option value="Perugia">Perugia</option>
+      <option value="Pesaro e Urbino">Pesaro e Urbino</option>
+      <option value="Pescara">Pescara</option>
+      <option value="Piacenza">Piacenza</option>
+      <option value="Pisa">Pisa</option>
+      <option value="Pistoia">Pistoia</option>
+      <option value="Pordenone">Pordenone</option>
+      <option value="Potenza">Potenza</option>
+      <option value="Prato">Prato</option>
+      <option value="Ragusa">Ragusa</option>
+      <option value="Ravenna">Ravenna</option>
+      <option value="Reggio Calabria">Reggio Calabria</option>
+      <option value="Reggio Emilia">Reggio Emilia</option>
+      <option value="Rieti">Rieti</option>
+      <option value="Rimini">Rimini</option>
+      <option value="Roma">Roma</option>
+      <option value="Rovigo">Rovigo</option>
+      <option value="Salerno">Salerno</option>
+      <option value="Sassari">Sassari</option>
+      <option value="Savona">Savona</option>
+      <option value="Siena">Siena</option>
+      <option value="Siracusa">Siracusa</option>
+      <option value="Sondrio">Sondrio</option>
+      <option value="Sud Sardegna">Sud Sardegna</option>
+      <option value="Taranto">Taranto</option>
+      <option value="Teramo">Teramo</option>
+      <option value="Terni">Terni</option>
+      <option value="Torino">Torino</option>
+      <option value="Trapani">Trapani</option>
+      <option value="Trento">Trento</option>
+      <option value="Treviso">Treviso</option>
+      <option value="Trieste">Trieste</option>
+      <option value="Udine">Udine</option>
+      <option value="Varese">Varese</option>
+      <option value="Venezia">Venezia</option>
+      <option value="Verbano-Cusio-Ossola">Verbano-Cusio-Ossola</option>
+      <option value="Vercelli">Vercelli</option>
+      <option value="Verona">Verona</option>
+      <option value="Vibo Valentia">Vibo Valentia</option>
+      <option value="Vicenza">Vicenza</option>
+      <option value="Viterbo">Viterbo</option>
+        </select>
+      </label>
+      <label>Data di pubblicazione
+        <select id="filtro-data">
+          <option value="">Qualsiasi data</option>
+          <option value="1">Ultimo giorno</option>
+          <option value="3">Ultimi 3 giorni</option>
+          <option value="7">Ultima settimana</option>
+        </select>
+      </label>
+      <label>Marca
+        <input type="text" id="filtro-marca" placeholder="Es. Fiat">
+      </label>
+      <label>Modello
+        <input type="text" id="filtro-modello" placeholder="Es. Panda">
+      </label>
+      <label>Anno da
+        <input type="number" id="filtro-anno-da" min="1960" max="2030" placeholder="2015">
+      </label>
+      <label>Anno a
+        <input type="number" id="filtro-anno-a" min="1960" max="2030" placeholder="2026">
+      </label>
+      <label>Cilindrata max (cc)
+        <input type="number" id="filtro-cilindrata" min="0" placeholder="Es. 1600">
+      </label>
+      <label>Alimentazione
+        <select id="filtro-alimentazione">
+          <option value="">Tutte</option>
+          <option value="benzina">Benzina</option>
+          <option value="diesel">Diesel</option>
+          <option value="gpl">GPL</option>
+          <option value="metano">Metano</option>
+          <option value="ibrida">Ibrida</option>
+          <option value="elettrica">Elettrica</option>
+        </select>
+      </label>
+      <label>Cambio
+        <select id="filtro-cambio">
+          <option value="">Tutti</option>
+          <option value="manuale">Manuale</option>
+          <option value="automatico">Automatico</option>
+        </select>
+      </label>
+      <label>Km max
+        <input type="number" id="filtro-km" min="0" placeholder="Es. 150000">
+      </label>
+      <label>Prezzo min (€)
+        <input type="number" id="filtro-prezzo-min" min="0" placeholder="0">
+      </label>
+      <label>Prezzo max (€)
+        <input type="number" id="filtro-prezzo-max" min="0" placeholder="Es. 10000">
+      </label>
+      <label>Città
+        <input type="text" id="filtro-citta" placeholder="Es. Termini Imerese">
+      </label>
+      <label>Ordina per
+        <select id="filtro-ordina">
+          <option value="recenti">Più recenti</option>
+          <option value="prezzo-su">Prezzo: dal più basso</option>
+          <option value="prezzo-giu">Prezzo: dal più alto</option>
+        </select>
+      </label>
+      <label class="filtri-check"><input type="checkbox" id="filtro-foto"> Solo con foto</label>
+    </div>
+    <p class="filtri-esito"><span id="filtri-conteggio"></span> <button type="button" id="filtri-azzera" class="filtri-reset">Azzera filtri</button></p>
+  </div>
   <div id="vetrina-annunci">
   <div class="segnaposto">
     <p><strong>Ancora nessun annuncio: il primo può essere il tuo!</strong></p>
@@ -184,7 +389,7 @@ fetch('https://vetrinaauto.goatcounter.com/counter/%2F.json').then(function(r){i
 <script type="module" src="annunci.js"></script>
 
 <!-- RETE VETRINA -->
-<div style="background:#111111;color:#eeeeee;padding:18px 12px;text-align:center;font-family:Arial,sans-serif;font-size:14px;line-height:1.9">
+<div class="rete-strip" style="background:#111111;color:#eeeeee;padding:18px 12px;text-align:center;font-family:Arial,sans-serif;font-size:14px;line-height:1.9">
 <strong>La nostra rete</strong><br>
 <a href="https://vetrinaoccasioni.site/" style="color:#ffb400">Vetrina Occasioni</a> &middot;
 <a href="https://vetrinaauto.space/" style="color:#ffb400">Vetrina Auto</a> &middot;
@@ -201,6 +406,20 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
+<p style="text-align:center;font-size:.85rem;color:#667;margin:14px 0 4px">Servizio offerto da <a href="https://gianlucabisesisocialmediamanager.space/">Gianluca Bisesi — Siti Web &amp; Social Media Manager</a></p>
 <script data-goatcounter="https://vetrinaauto.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script src="https://gianlucabisesisocialmediamanager.space/biglietto.js"></script></body>
+<script src="https://gianlucabisesisocialmediamanager.space/biglietto.js"></script><script id="protezione-copia-js">
+/* Protezione contenuti dalla copia (deterrente): tasto destro, selezione, trascinamento, scorciatoie */
+document.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+document.addEventListener('dragstart', function(e){ e.preventDefault(); });
+document.addEventListener('copy', function(e){ e.preventDefault(); });
+document.addEventListener('cut', function(e){ e.preventDefault(); });
+document.addEventListener('keydown', function(e){
+  if((e.ctrlKey || e.metaKey) && ['c','x','u','s','p','a'].includes(e.key.toLowerCase())){ e.preventDefault(); }
+  if(e.key === 'F12'){ e.preventDefault(); }
+});
+</script>
+<div class="installa-app" style="text-align:center;margin:18px auto;max-width:500px;padding:0 12px"><button type="button" id="btn-installa-app" style="background:linear-gradient(180deg,#f5c542,#d9a41c);color:#20303f;border:2px solid #c9a227;border-radius:999px;padding:10px 24px;font-weight:800;font-size:1rem;cursor:pointer;width:100%">📲 Scarica l'app sul cellulare</button><p id="installa-app-hint" style="display:none;font-size:.9rem;color:#445;margin-top:8px">Per installare: apri il menu del browser (⋮ oppure Condividi) e tocca «Installa app» o «Aggiungi a schermata Home».</p></div>
+<script src="installa-app.js" defer></script>
+</body>
 </html>

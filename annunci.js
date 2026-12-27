@@ -72,6 +72,16 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
       return '<p class="dettagli-annuncio">' + parti.map(esc).join(" · ") + "</p>";
     }
 
+
+    const PROVINCE = ["Agrigento", "Alessandria", "Ancona", "Aosta", "Arezzo", "Ascoli Piceno", "Asti", "Avellino", "Bari", "Barletta-Andria-Trani", "Belluno", "Benevento", "Bergamo", "Biella", "Bologna", "Bolzano", "Brescia", "Brindisi", "Cagliari", "Caltanissetta", "Campobasso", "Caserta", "Catania", "Catanzaro", "Chieti", "Como", "Cosenza", "Cremona", "Crotone", "Cuneo", "Enna", "Fermo", "Ferrara", "Firenze", "Foggia", "Forlì-Cesena", "Frosinone", "Genova", "Gorizia", "Grosseto", "Imperia", "Isernia", "La Spezia", "L'Aquila", "Latina", "Lecce", "Lecco", "Livorno", "Lodi", "Lucca", "Macerata", "Mantova", "Massa-Carrara", "Matera", "Messina", "Milano", "Modena", "Monza e della Brianza", "Napoli", "Novara", "Nuoro", "Oristano", "Padova", "Palermo", "Parma", "Pavia", "Perugia", "Pesaro e Urbino", "Pescara", "Piacenza", "Pisa", "Pistoia", "Pordenone", "Potenza", "Prato", "Ragusa", "Ravenna", "Reggio Calabria", "Reggio Emilia", "Rieti", "Rimini", "Roma", "Rovigo", "Salerno", "Sassari", "Savona", "Siena", "Siracusa", "Sondrio", "Sud Sardegna", "Taranto", "Teramo", "Terni", "Torino", "Trapani", "Trento", "Treviso", "Trieste", "Udine", "Varese", "Venezia", "Verbano-Cusio-Ossola", "Vercelli", "Verona", "Vibo Valentia", "Vicenza", "Viterbo"];
+    function normA(s2) { return String(s2 || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+    function provinciaDi(a) {
+      if (a.provincia) return a.provincia;
+      const z = normA(a.zona);
+      for (const p of PROVINCE) { if (z && z.includes(normA(p))) return p; }
+      return "";
+    }
+
     function mostra() {
       const scelta = filtro ? filtro.value : "";
       const val = (id) => {
@@ -94,7 +104,11 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
       const fPrezzoMin = num("filtro-prezzo-min");
       const fPrezzoMax = num("filtro-prezzo-max");
       const fCitta = val("filtro-citta").toLowerCase();
-      const filtriAttivi = scelta || ricerca || fMarca || fModello || fAnnoDa !== null || fAnnoA !== null || fCil !== null || fAlim || fCambio || fKm !== null || fPrezzoMin !== null || fPrezzoMax !== null || fCitta;
+      const fProv = val("filtro-provincia");
+      const fData = num("filtro-data");
+      const fOrdina = val("filtro-ordina");
+      const fFoto = (document.getElementById("filtro-foto") || {}).checked;
+      const filtriAttivi = scelta || ricerca || fMarca || fModello || fAnnoDa !== null || fAnnoA !== null || fCil !== null || fAlim || fCambio || fKm !== null || fPrezzoMin !== null || fPrezzoMax !== null || fCitta || fProv || fData !== null || fFoto;
 
       const daMostrare = annunci.filter((a) => {
         const cat = a.categoria === "Altro" ? "Altri veicoli" : a.categoria;
@@ -115,8 +129,24 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
         if (fPrezzoMin !== null && p !== null && p < fPrezzoMin) return false;
         if (fPrezzoMax !== null && p !== null && p > fPrezzoMax) return false;
         if (fCitta && a.zona && !String(a.zona).toLowerCase().includes(fCitta)) return false;
+        if (fProv && provinciaDi(a) !== fProv) return false;
+        if (fData !== null) { const c = ((a.creato || {}).seconds) || 0; if (!c || c < Date.now() / 1000 - fData * 86400) return false; }
+        if (fFoto && !(a.foto && a.foto.length)) return false;
         return true;
       });
+      let daOrdinare = daMostrare;
+      if (fOrdina === "prezzo-su" || fOrdina === "prezzo-giu") {
+        const dir = fOrdina === "prezzo-su" ? 1 : -1;
+        daOrdinare = daMostrare.slice().sort((x, y) => {
+          const nx = prezzoNum(x), ny = prezzoNum(y);
+          if (nx === null && ny === null) return 0;
+          if (nx === null) return 1;
+          if (ny === null) return -1;
+          return (nx - ny) * dir;
+        });
+      }
+      const contA = document.getElementById("filtri-conteggio");
+      if (contA) contA.textContent = annunci.length ? (daOrdinare.length + (daOrdinare.length === 1 ? " annuncio trovato" : " annunci trovati")) : "";
 
       if (!daMostrare.length) {
         if (!annunci.length && !filtriAttivi) { vetrina.innerHTML = segnapostoHtml; return; }
@@ -124,7 +154,7 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
         return;
       }
       let html = '<div class="gann-grid">';
-      daMostrare.forEach((a) => {
+      daOrdinare.forEach((a) => {
         const cat = a.categoria === "Altro" ? "Altri veicoli" : a.categoria;
         html += '<div class="gann-card">' + fotoHtml(a) + '<div class="gann-body"><h3>' + esc(a.titolo) + '</h3>' +
           '<div class="gann-spec">' + dettagliHtml(a) + '</div>' +
@@ -151,17 +181,18 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
       }
     })();
 
-    const controlliRicerca = ["ricerca-annunci", "filtro-categoria", "filtro-marca", "filtro-modello", "filtro-anno-da", "filtro-anno-a", "filtro-cilindrata", "filtro-alimentazione", "filtro-cambio", "filtro-km", "filtro-prezzo-min", "filtro-prezzo-max", "filtro-citta"];
+    const controlliRicerca = ["ricerca-annunci", "filtro-categoria", "filtro-marca", "filtro-modello", "filtro-anno-da", "filtro-anno-a", "filtro-cilindrata", "filtro-alimentazione", "filtro-cambio", "filtro-km", "filtro-prezzo-min", "filtro-prezzo-max", "filtro-citta", "filtro-provincia", "filtro-data", "filtro-ordina", "filtro-foto"];
     controlliRicerca.forEach((id) => {
       const el = document.getElementById(id);
-      if (el) el.addEventListener("input", mostra);
+      if (el) { el.addEventListener("input", mostra); el.addEventListener("change", mostra); }
     });
     const azzera = document.getElementById("filtri-azzera");
     if (azzera) azzera.addEventListener("click", () => {
       controlliRicerca.forEach((id) => {
         const el = document.getElementById(id);
-        if (el) el.value = "";
+        if (el) { if (el.type === "checkbox") el.checked = false; else el.value = ""; }
       });
+      const orA = document.getElementById("filtro-ordina"); if (orA) orA.value = "recenti";
       mostra();
     });
   }
@@ -213,7 +244,7 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
         if (avviso) {
           avviso.style.display = "block";
           avviso.innerHTML = "<strong>Email da verificare.</strong> Per pubblicare devi prima verificare il tuo indirizzo: apri l'email di verifica che ti abbiamo inviato e clicca il link, poi ricarica questa pagina." +
-            '<button type="button" id="btn-reinvia-verifica2" class="pulsante">Reinvia email di verifica</button>';
+            '<button type="button" id="btn-reinvia-verifica2" class="pulsante">Reinvia email di verifica</button> <a href="account.html" class="pulsante">Registrati</a>';
           const b = document.getElementById("btn-reinvia-verifica2");
           if (b) b.addEventListener("click", async () => {
             try {
@@ -313,6 +344,7 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
           descrizione: document.getElementById("an-descrizione").value.trim(),
           prezzo: document.getElementById("an-prezzo").value.trim(),
           zona: document.getElementById("an-zona").value.trim(),
+          provincia: (document.getElementById("an-provincia") || {}).value || "",
           uid: u.uid,
           email: u.email,
           sito: SITO,
