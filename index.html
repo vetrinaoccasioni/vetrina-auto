@@ -175,6 +175,7 @@ var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){w.classList.
 .filtri-griglia input, .filtri-griglia select { padding:9px 10px; border:1.5px solid #b9c6d2; border-radius:9px; font-size:.95rem; background:#fff; width:100%; box-sizing:border-box; }
 .filtri-griglia .filtri-check { flex-direction:row; align-items:center; gap:8px; padding-bottom:10px; }
 .filtri-esito { text-align:center; margin:10px 0 0; color:#445; font-size:.92rem; }
+.filtri-cerca { background:linear-gradient(180deg,#f5c542,#d9a41c); color:#20303f; border:2px solid #c9a227; border-radius:999px; padding:6px 20px; font-weight:800; cursor:pointer; margin-right:8px; }
 .filtri-reset { margin-left:10px; background:#fff; border:1.5px solid #b9c6d2; border-radius:999px; padding:5px 14px; font-weight:700; cursor:pointer; }
 </style>
 <div class="filtri-annunci">
@@ -366,7 +367,7 @@ var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){w.classList.
       </label>
       <label class="filtri-check"><input type="checkbox" id="filtro-foto"> Solo con foto</label>
     </div>
-    <p class="filtri-esito"><span id="filtri-conteggio"></span> <button type="button" id="filtri-azzera" class="filtri-reset">Azzera filtri</button></p>
+    <p class="filtri-esito"><span id="filtri-conteggio"></span> <button type="button" id="filtri-cerca" class="filtri-cerca">🔍 Cerca annunci</button> <button type="button" id="filtri-azzera" class="filtri-reset">Azzera filtri</button></p>
   </div>
   <div id="vetrina-annunci">
   <div class="segnaposto">

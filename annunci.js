@@ -187,6 +187,12 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
       if (el) { el.addEventListener("input", mostra); el.addEventListener("change", mostra); }
     });
     const azzera = document.getElementById("filtri-azzera");
+    const btnCerca = document.getElementById("filtri-cerca");
+    if (btnCerca) btnCerca.addEventListener("click", () => {
+      mostra();
+      const dest = document.getElementById("vetrina-annunci");
+      if (dest) dest.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
     if (azzera) azzera.addEventListener("click", () => {
       controlliRicerca.forEach((id) => {
         const el = document.getElementById(id);
