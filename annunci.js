@@ -35,6 +35,14 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
     }[c]));
   }
 
+  // Nome visualizzato del venditore (per la chat): si ricava dalla parte
+  // iniziale della sua email, senza mai mostrare l'indirizzo in pagina.
+  function nomeVenditore(a) {
+    const p = String((a && a.email) || "").split("@")[0].replace(/[._-]+/g, " ").trim();
+    if (!p) return "Utente";
+    return p.charAt(0).toUpperCase() + p.slice(1);
+  }
+
   function fotoHtml(a) {
     if (!a.foto || !a.foto.length) return "";
     let h = '<img class="foto-annuncio" src="' + a.foto[0] + '" alt="Foto annuncio">';
@@ -247,58 +255,21 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
         html += '<div class="dett-contatti"><h2>Ti interessa questo veicolo?</h2>' +
           "<p>I contatti passano dalla vetrina: scrivi su Messenger alla Pagina Facebook «Siti Web &amp; Social Media Manager» indicando il titolo di questo annuncio e ti mettiamo in contatto con chi lo ha pubblicato, senza esporre indirizzi e numeri in pubblico. Trattativa e passaggio li gestite poi direttamente voi.</p>" +
           '<p><a class="pulsante" href="pubblica.html">Come funzionano gli annunci</a></p></div>';
-        html += '<div class="contatta-box"><button type="button" id="btn-contatta" class="pulsante">Contatta il venditore</button>' +
-          '<form id="form-contatta" class="contatta-form" style="display:none">' +
-          "<p>Scrivi la tua domanda a chi ha pubblicato questo annuncio: la vetrina gliela inoltrerà via email.</p>" +
-          '<label for="ct-nome">Il tuo nome</label><input id="ct-nome" type="text" required maxlength="80" autocomplete="name">' +
-          '<label for="ct-email">La tua email</label><input id="ct-email" type="email" required maxlength="120" autocomplete="email">' +
-          '<label for="ct-testo">Il tuo messaggio</label><textarea id="ct-testo" rows="4" required maxlength="2000"></textarea>' +
-          '<p class="nota-privacy">Privacy: la tua richiesta viene inoltrata al venditore, che potrà decidere se e come risponderti all\'indirizzo email che hai indicato. La email del venditore non viene mostrata in chiaro e nessun contatto viene pubblicato su questa pagina.</p>' +
-          '<button type="submit" class="pulsante">Invia la richiesta</button></form>' +
-          '<p id="ct-esito" class="contatta-msg" style="display:none"></p></div>';
+        html += '<div id="chat-vetrina"></div>';
         html += '<p class="dett-torna"><a href="categoria.html">&larr; Vedi gli altri annunci per categoria</a> · <a href="index.html">Torna alla home</a></p>';
         dettaglio.innerHTML = html;
         const grande = document.getElementById("dett-foto-grande");
         if (grande) dettaglio.querySelectorAll("[data-foto]").forEach((mini) => {
           mini.addEventListener("click", () => { grande.src = mini.getAttribute("data-foto"); });
         });
-        const btnContatta = document.getElementById("btn-contatta");
-        const formContatta = document.getElementById("form-contatta");
-        if (btnContatta && formContatta) {
-          btnContatta.addEventListener("click", () => {
-            formContatta.style.display = formContatta.style.display === "none" ? "block" : "none";
-          });
-          formContatta.addEventListener("submit", async (ev) => {
-            ev.preventDefault();
-            const esito = document.getElementById("ct-esito");
-            try {
-              await addDoc(collection(db, "messaggi-vetrina"), {
-                annuncioId: snap.id,
-                annuncioTitolo: a.titolo || "",
-                sito: SITO,
-                venditoreUid: a.uid || "",
-                venditoreEmail: a.email || "",
-                richiedenteNome: document.getElementById("ct-nome").value.trim(),
-                richiedenteEmail: document.getElementById("ct-email").value.trim(),
-                messaggio: document.getElementById("ct-testo").value.trim(),
-                stato: "nuovo",
-                creato: serverTimestamp()
-              });
-              formContatta.reset();
-              formContatta.style.display = "none";
-              btnContatta.style.display = "none";
-              if (esito) {
-                esito.textContent = "Richiesta inviata! La inoltreremo al venditore, che potrà risponderti alla email che hai indicato.";
-                esito.style.display = "block";
-              }
-            } catch (e) {
-              if (esito) {
-                esito.textContent = "Invio non riuscito: riprova tra poco.";
-                esito.style.display = "block";
-              }
-            }
-          });
-        }
+        // Chat interna (chat.js): passa i dati dell'annuncio senza email.
+        window.__annuncioPronto = {
+          annuncioId: snap.id,
+          titolo: a.titolo || "",
+          venditoreUid: a.uid || "",
+          venditoreNome: nomeVenditore(a)
+        };
+        document.dispatchEvent(new CustomEvent("annuncio-pronto", { detail: window.__annuncioPronto }));
       } catch (e) {
         dettaglio.innerHTML = '<div class="segnaposto"><p><strong>Annuncio non disponibile.</strong></p>' +
           '<p>Questo annuncio potrebbe essere stato venduto, rimosso o non è ancora stato approvato. ' +

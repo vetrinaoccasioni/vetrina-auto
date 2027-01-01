@@ -1,6 +1,7 @@
 // Service worker Vetrina — cache leggera per avvio rapido dell'app installata.
+// v4: chat interna tra iscritti (chat.js) al posto del modulo contatti v1.
 // v3: aggiunta la pagina di dettaglio annuncio.html e le card cliccabili.
-var CACHE = "vetrina-v3";
+var CACHE = "vetrina-v4";
 self.addEventListener("install", function (e) { self.skipWaiting(); });
 self.addEventListener("activate", function (e) {
   e.waitUntil(caches.keys().then(function (ks) {
