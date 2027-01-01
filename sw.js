@@ -1,5 +1,6 @@
 // Service worker Vetrina — cache leggera per avvio rapido dell'app installata.
-var CACHE = "vetrina-v1";
+// v3: aggiunta la pagina di dettaglio annuncio.html e le card cliccabili.
+var CACHE = "vetrina-v3";
 self.addEventListener("install", function (e) { self.skipWaiting(); });
 self.addEventListener("activate", function (e) {
   e.waitUntil(caches.keys().then(function (ks) {

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Annuncio — Vetrina Auto</title>
+<meta name="description" content="Dettaglio di un annuncio di Vetrina Auto: foto, prezzo, caratteristiche del veicolo, descrizione e come contattare chi lo ha pubblicato tramite la vetrina.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f4e79">
+<link rel="stylesheet" href="style.css">
+<script src="firebase-config.js"></script>
+<link rel="icon" type="image/webp" href="logo.webp">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Annuncio — Vetrina Auto">
+<meta property="og:description" content="Dettaglio di un annuncio di veicolo in vendita su Vetrina Auto: foto, prezzo e caratteristiche.">
+<meta property="og:url" content="https://vetrinaauto.space/annuncio.html">
+<meta property="og:image" content="https://vetrinaauto.space/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<style>
+.percorso{color:var(--grigio);font-size:.95rem;margin:.5rem 0 0}
+.percorso a{color:var(--blu);text-decoration:none}
+.percorso a:hover{text-decoration:underline}
+/* Dettaglio annuncio (annuncio.html) */
+.dett-foto img#dett-foto-grande{width:100%;max-height:420px;object-fit:cover;border-radius:12px;display:block}
+.dett-mini{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.dett-mini img{width:74px;height:56px;object-fit:cover;border-radius:6px;cursor:pointer;border:2px solid transparent}
+.dett-mini img:hover{border-color:#ffb400}
+.dett-prezzo{font-size:1.5rem;font-weight:800;color:var(--blu);margin:.4rem 0}
+.dett-meta{color:var(--grigio);margin:.15rem 0}
+.dett-tecnica{font-size:1rem;margin:.3rem 0}
+.dett-descrizione{white-space:pre-line}
+.dett-contatti{background:#f7fafc;border:1.5px solid #d7e3ee;border-radius:14px;padding:16px 18px;margin:22px 0}
+.dett-contatti h2{margin-top:0}
+.dett-torna{margin:18px 0}
+/* Modulo "Contatta il venditore" */
+.contatta-box{margin:22px 0}
+.contatta-form{background:#f7fafc;border:1.5px solid #d7e3ee;border-radius:14px;padding:16px 18px;margin-top:12px}
+.contatta-form label{display:block;font-weight:700;margin:10px 0 4px}
+.contatta-form input,.contatta-form textarea{width:100%;box-sizing:border-box;padding:.6rem .7rem;border:1px solid #c3d2e0;border-radius:6px;font:inherit}
+.contatta-form .nota-privacy{font-size:.9rem;color:#556}
+.contatta-msg{margin-top:10px;font-weight:700}
+</style>
+<style id="protezione-copia">
+/* Protezione contenuti dalla copia (deterrente) */
+html,body{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
+img{-webkit-user-drag:none!important;user-drag:none!important}
+</style>
+</head>
+<body>
+<header>
+  <img src="logo.webp" alt="Logo Vetrina Auto" style="display:block;margin:10px auto;max-width:200px;height:auto">
+  <p class="nome-sito">Vetrina Auto</p>
+  <p class="sottotitolo">Annunci di auto, moto e veicoli da tutta Italia</p>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="pubblica.html">Pubblica un annuncio</a></li>
+      <li><a href="copia-gratuita.html">Copia gratuita</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="account.html" id="auth-link">Accedi</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <p class="percorso"><a href="index.html">Home</a> &rsaquo; <a href="categoria.html">Categorie</a> &rsaquo; Annuncio</p>
+  <div id="dettaglio-annuncio">
+    <p style="text-align:center;color:#666">Caricamento dell'annuncio&hellip;</p>
+  </div>
+</main>
+
+<footer>
+  <p>Vetrina Auto — vetrina di annunci di veicoli gestita da Gianluca Bisesi, attivit&agrave; &laquo;Siti Web &amp; Social Media Manager&raquo;</p>
+  <p><a class="pulsante" href="mailto:contatti@vetrina2027.it">Scrivimi via email</a> <a class="pulsante pulsante-whatsapp" href="https://wa.me/393791607767?text=Buongiorno%2C%20vorrei%20informazioni" target="_blank" rel="noopener">Contattami su WhatsApp</a></p>
+  <p><a href="privacy.html">Privacy</a></p>
+</footer>
+<script type="module" src="auth.js"></script>
+<script type="module" src="annunci.js"></script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
+</script>
+
+<script data-goatcounter="https://vetrinaauto.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script id="protezione-copia-js">
+/* Protezione contenuti dalla copia (deterrente): tasto destro, selezione, trascinamento, scorciatoie */
+document.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+document.addEventListener('dragstart', function(e){ e.preventDefault(); });
+document.addEventListener('copy', function(e){ e.preventDefault(); });
+document.addEventListener('cut', function(e){ e.preventDefault(); });
+document.addEventListener('keydown', function(e){
+  if((e.ctrlKey || e.metaKey) && ['c','x','u','s','p','a'].includes(e.key.toLowerCase())){ e.preventDefault(); }
+  if(e.key === 'F12'){ e.preventDefault(); }
+});
+</script>
+<div class="installa-app" style="text-align:center;margin:18px auto;max-width:500px;padding:0 12px"><button type="button" id="btn-installa-app" style="background:linear-gradient(180deg,#f5c542,#d9a41c);color:#20303f;border:2px solid #c9a227;border-radius:999px;padding:10px 24px;font-weight:800;font-size:1rem;cursor:pointer;width:100%">📲 Scarica l'app sul cellulare</button><p id="installa-app-hint" style="display:none;font-size:.9rem;color:#445;margin-top:8px">Per installare: apri il menu del browser (⋮ oppure Condividi) e tocca «Installa app» o «Aggiungi a schermata Home».</p></div>
+<script src="installa-app.js" defer></script>
+</body>
+</html>

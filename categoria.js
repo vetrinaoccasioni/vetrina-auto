@@ -88,13 +88,13 @@ function rigaTecnica(a) {
 function schedaAnnuncio(a) {
   const tecnica = rigaTecnica(a);
   const descr = String(a.descrizione || "");
-  return '<div class="riquadro scheda-annuncio">' + fotoHtml(a) +
+  return '<a class="riquadro scheda-annuncio scheda-link" href="annuncio.html?id=' + encodeURIComponent(a.id || "") + '">' + fotoHtml(a) +
     "<h3>" + esc(a.titolo) + "</h3>" +
     (a.prezzo ? '<p class="prezzo">' + esc(a.prezzo) + "</p>" : "") +
     (a.zona ? '<p class="zona">' + esc(a.zona) + "</p>" : "") +
     (tecnica ? '<p class="tecnica">' + esc(tecnica) + "</p>" : "") +
     (descr ? '<p class="descrizione">' + esc(descr) + "</p>" : "") +
-    "</div>";
+    "</a>";
 }
 
 function vaiACitta(citta) {
@@ -199,7 +199,7 @@ function mostraAnnunci(annunci) {
     let annunci = [];
     snap.forEach((d) => {
       const a = d.data();
-      if (a.sito === SITO && (!categoria || a.categoria === categoria)) annunci.push(a);
+      if (a.sito === SITO && (!categoria || a.categoria === categoria)) annunci.push(Object.assign({ id: d.id }, a));
     });
     elCaricamento.style.display = "none";
     if (!annunci.length) {

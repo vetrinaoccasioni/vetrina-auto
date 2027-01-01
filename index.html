@@ -156,6 +156,7 @@ var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){w.classList.
 /* Annunci compatti stile gallery (metà misura) — regola Gianluca 26/12/2026 */
 .gann-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
 .gann-card{background:#fff;border:1px solid #e3e9f2;border-radius:12px;overflow:hidden;box-shadow:0 4px 12px rgba(20,40,70,.07);transition:transform .25s ease,box-shadow .25s ease}
+a.gann-card{display:block;text-decoration:none;color:inherit;cursor:pointer}
 .gann-card:hover{transform:translateY(-4px);box-shadow:0 10px 22px rgba(20,40,70,.14)}
 .gann-card .foto-annuncio{width:100%;height:96px;object-fit:cover;display:block}
 .gann-card .foto-mini{display:flex;gap:4px;padding:4px 6px 0}
@@ -409,7 +410,7 @@ if ("serviceWorker" in navigator) {
 </script>
 <p style="text-align:center;font-size:.85rem;color:#667;margin:14px 0 4px">Servizio offerto da <a href="https://gianlucabisesisocialmediamanager.space/">Gianluca Bisesi — Siti Web &amp; Social Media Manager</a></p>
 <script data-goatcounter="https://vetrinaauto.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script src="https://gianlucabisesisocialmediamanager.space/biglietto.js"></script><script src="https://gianlucabisesisocialmediamanager.space/chat-falco.js" defer></script><script id="protezione-copia-js">
+<script src="https://gianlucabisesisocialmediamanager.space/biglietto.js"></script><script id="protezione-copia-js">
 /* Protezione contenuti dalla copia (deterrente): tasto destro, selezione, trascinamento, scorciatoie */
 document.addEventListener('contextmenu', function(e){ e.preventDefault(); });
 document.addEventListener('dragstart', function(e){ e.preventDefault(); });
