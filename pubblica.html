@@ -51,13 +51,53 @@ img{-webkit-user-drag:none!important;user-drag:none!important}
       <input type="text" id="an-titolo" required maxlength="80" placeholder="Es. Fiat Panda 1.0 Hybrid 2021">
     </label>
     <label>Categoria
-      <select id="an-categoria" required>
+      <select id="an-categoria">
         <option value="Auto">Auto</option>
         <option value="Moto">Moto</option>
         <option value="Furgoni e veicoli commerciali">Furgoni e veicoli commerciali</option>
+        <option value="Camper e caravan">Camper e caravan</option>
         <option value="Ricambi e accessori">Ricambi e accessori</option>
+        <option value="Auto nuove e Km 0">Auto nuove e Km 0</option>
+        <option value="Elettriche e ibride">Elettriche e ibride</option>
+        <option value="Auto d'epoca">Auto d'epoca</option>
+        <option value="Camion e mezzi pesanti">Camion e mezzi pesanti</option>
+        <option value="Mezzi agricoli">Mezzi agricoli</option>
+        <option value="Rimorchi e carrelli">Rimorchi e carrelli</option>
         <option value="Altro">Altro</option>
       </select>
+    </label>
+    <label>Marca (facoltativo)
+      <input type="text" id="an-marca" maxlength="40" placeholder="Es. Fiat">
+    </label>
+    <label>Modello (facoltativo)
+      <input type="text" id="an-modello" maxlength="40" placeholder="Es. Panda">
+    </label>
+    <label>Anno (facoltativo)
+      <input type="number" id="an-anno" min="1960" max="2030" placeholder="Es. 2021">
+    </label>
+    <label>Cilindrata in cc (facoltativo)
+      <input type="number" id="an-cilindrata" min="0" placeholder="Es. 1600">
+    </label>
+    <label>Alimentazione (facoltativo)
+      <select id="an-alimentazione">
+        <option value="">Non specificata</option>
+        <option value="benzina">Benzina</option>
+        <option value="diesel">Diesel</option>
+        <option value="gpl">GPL</option>
+        <option value="metano">Metano</option>
+        <option value="ibrida">Ibrida</option>
+        <option value="elettrica">Elettrica</option>
+      </select>
+    </label>
+    <label>Cambio (facoltativo)
+      <select id="an-cambio">
+        <option value="">Non specificato</option>
+        <option value="manuale">Manuale</option>
+        <option value="automatico">Automatico</option>
+      </select>
+    </label>
+    <label>Chilometri (facoltativo)
+      <input type="number" id="an-km" min="0" placeholder="Es. 85000">
     </label>
     <label>Descrizione
       <textarea id="an-descrizione" required rows="4" maxlength="600" placeholder="Marca, modello, anno, chilometri, condizioni, eventuali difetti"></textarea>
@@ -66,10 +106,10 @@ img{-webkit-user-drag:none!important;user-drag:none!important}
       <input type="text" id="an-prezzo" required maxlength="30" placeholder="Es. 6.900 € oppure Trattabile">
     </label>
     <label>Zona
-      <input type="text" id="an-zona" required maxlength="50" placeholder="Es. Termini Imerese">
+      <input type="text" id="an-zona" maxlength="50" placeholder="Es. Termini Imerese">
     </label>
     <label>Provincia
-      <select id="an-provincia" required>
+      <select id="an-provincia">
       <option value="">Scegli la provincia</option>
       <option value="Agrigento">Agrigento</option>
       <option value="Alessandria">Alessandria</option>
@@ -223,17 +263,6 @@ img{-webkit-user-drag:none!important;user-drag:none!important}
 <script type="module" src="auth.js"></script>
 <script type="module" src="annunci.js"></script>
 
-<!-- RETE VETRINA -->
-<div style="background:#111111;color:#eeeeee;padding:18px 12px;text-align:center;font-family:Arial,sans-serif;font-size:14px;line-height:1.9">
-<strong>La nostra rete</strong><br>
-<a href="https://vetrinaoccasioni.site/" style="color:#ffb400">Vetrina Occasioni</a> &middot;
-<a href="https://vetrinaauto.space/" style="color:#ffb400">Vetrina Auto</a> &middot;
-<a href="https://vetrinaterminiimerese.fun/" style="color:#ffb400">Vetrina Termini Imerese</a> &middot;
-<a href="https://gianlucabisesisocialmediamanager.space/" style="color:#ffb400">Gianluca Bisesi Social Media Manager</a> &middot;
-<a href="https://sitoa99.it/" style="color:#ffb400">Sito a 99€</a> &middot;
-<a href="https://www.vetrina2027.it/" style="color:#ffb400">Siti Web &amp; Social Media Manager</a>
-</div>
-
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () {
@@ -257,5 +286,6 @@ document.addEventListener('keydown', function(e){
 </script>
 <div class="installa-app" style="text-align:center;margin:18px auto;max-width:500px;padding:0 12px"><button type="button" id="btn-installa-app" style="background:linear-gradient(180deg,#f5c542,#d9a41c);color:#20303f;border:2px solid #c9a227;border-radius:999px;padding:10px 24px;font-weight:800;font-size:1rem;cursor:pointer;width:100%">📲 Scarica l'app sul cellulare</button><p id="installa-app-hint" style="display:none;font-size:.9rem;color:#445;margin-top:8px">Per installare: apri il menu del browser (⋮ oppure Condividi) e tocca «Installa app» o «Aggiungi a schermata Home».</p></div>
 <script src="installa-app.js" defer></script>
+<script src="titoli-coda.js"></script>
 </body>
 </html>

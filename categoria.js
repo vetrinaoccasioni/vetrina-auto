@@ -17,6 +17,12 @@ const NOMI_CATEGORIE = {
   "Furgoni e veicoli commerciali": "Furgoni e veicoli da lavoro",
   "Camper e caravan": "Camper e caravan",
   "Ricambi e accessori": "Ricambi e accessori",
+  "Auto nuove e Km 0": "Auto nuove e Km 0",
+  "Elettriche e ibride": "Elettriche e ibride",
+  "Auto d'epoca": "Auto d'epoca",
+  "Camion e mezzi pesanti": "Camion e mezzi pesanti",
+  "Mezzi agricoli": "Mezzi agricoli",
+  "Rimorchi e carrelli": "Rimorchi e carrelli",
   "Altri veicoli": "Altri veicoli"
 };
 
