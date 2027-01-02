@@ -5,11 +5,12 @@
 // - Solo gli utenti registrati possono pubblicare: il modulo (pubblica.html)
 //   è visibile solo dopo l'accesso; gli annunci entrano con stato "attesa"
 //   e vanno online solo dopo l'approvazione del gestore.
-// - Home: sezione "Annunci" con i soli annunci approvati di questo sito,
-//   con ricerca immediata (modello o città) e filtri per categoria, marca,
-//   modello, anno, cilindrata, alimentazione, cambio, chilometri, prezzo
-//   e città. I filtri escludono solo gli annunci che hanno il dato diverso:
-//   un annuncio senza quel dato resta visibile.
+// - Home: sezione "Annunci" con gli ultimi annunci approvati di questo
+//   sito. Il pannello filtri NON filtra sul posto: al clic su "Cerca
+//   annunci" si apre la pagina dedicata risultati.html, che riceve i
+//   filtri in query string e mostra solo gli annunci corrispondenti
+//   (stessi criteri di prima: i filtri escludono solo gli annunci che
+//   hanno il dato diverso; un annuncio senza quel dato resta visibile).
 // - Il modulo di pubblicazione raccoglie anche marca, modello, anno,
 //   cilindrata, alimentazione, cambio e chilometri (facoltativi).
 // - Pagina account.html: elenco "I miei annunci" di questo sito con lo stato.
@@ -190,16 +191,35 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
     })();
 
     const controlliRicerca = ["ricerca-annunci", "filtro-categoria", "filtro-marca", "filtro-modello", "filtro-anno-da", "filtro-anno-a", "filtro-cilindrata", "filtro-alimentazione", "filtro-cambio", "filtro-km", "filtro-prezzo-min", "filtro-prezzo-max", "filtro-citta", "filtro-provincia", "filtro-data", "filtro-ordina", "filtro-foto"];
-    controlliRicerca.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) { el.addEventListener("input", mostra); el.addEventListener("change", mostra); }
-    });
     const azzera = document.getElementById("filtri-azzera");
     const btnCerca = document.getElementById("filtri-cerca");
+    // Ricerca (01/01/2027): non filtra piu' sul posto, apre risultati.html.
     if (btnCerca) btnCerca.addEventListener("click", () => {
-      mostra();
-      const dest = document.getElementById("vetrina-annunci");
-      if (dest) dest.scrollIntoView({ behavior: "smooth", block: "start" });
+      const par = new URLSearchParams();
+      const metti = (nome, id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const v = el.type === "checkbox" ? (el.checked ? "1" : "") : el.value.trim();
+        if (v) par.set(nome, v);
+      };
+      metti("q", "ricerca-annunci");
+      metti("categoria", "filtro-categoria");
+      metti("marca", "filtro-marca");
+      metti("modello", "filtro-modello");
+      metti("annoDa", "filtro-anno-da");
+      metti("annoA", "filtro-anno-a");
+      metti("cilindrata", "filtro-cilindrata");
+      metti("alimentazione", "filtro-alimentazione");
+      metti("cambio", "filtro-cambio");
+      metti("km", "filtro-km");
+      metti("prezzoMin", "filtro-prezzo-min");
+      metti("prezzoMax", "filtro-prezzo-max");
+      metti("citta", "filtro-citta");
+      metti("provincia", "filtro-provincia");
+      metti("data", "filtro-data");
+      metti("ordina", "filtro-ordina");
+      metti("foto", "filtro-foto");
+      location.href = "risultati.html" + (par.toString() ? "?" + par.toString() : "");
     });
     if (azzera) azzera.addEventListener("click", () => {
       controlliRicerca.forEach((id) => {
@@ -209,6 +229,143 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
       const orA = document.getElementById("filtro-ordina"); if (orA) orA.value = "recenti";
       mostra();
     });
+  }
+
+
+  // --- Pagina risultati: annunci filtrati dai parametri in query string ---
+  const risultati = document.getElementById("risultati-annunci");
+  if (risultati) {
+    const par = new URLSearchParams(location.search);
+    const txt = (n) => (par.get(n) || "").trim();
+    const num = (n) => { const v = txt(n); return v === "" ? null : Number(v); };
+
+    function prezzoNumR(a) {
+      const t = String(a.prezzo || "").replace(/[^\d.,]/g, "").replace(/\./g, "").replace(",", ".");
+      const n = parseFloat(t);
+      return isNaN(n) ? null : n;
+    }
+    function dettagliHtmlR(a) {
+      const parti = [];
+      const mm = [a.marca, a.modello].filter(Boolean).join(" ");
+      if (mm) parti.push(mm);
+      if (a.anno != null && a.anno !== "") parti.push(String(a.anno));
+      if (a.chilometri != null && a.chilometri !== "") parti.push(Number(a.chilometri).toLocaleString("it-IT") + " km");
+      if (a.cilindrata != null && a.cilindrata !== "") parti.push(Number(a.cilindrata).toLocaleString("it-IT") + " cc");
+      if (a.alimentazione) parti.push(a.alimentazione.charAt(0).toUpperCase() + a.alimentazione.slice(1));
+      if (a.cambio) parti.push(a.cambio.charAt(0).toUpperCase() + a.cambio.slice(1));
+      if (!parti.length) return "";
+      return '<p class="dettagli-annuncio">' + parti.map(esc).join(" · ") + "</p>";
+    }
+    const PROVINCE_R = ["Agrigento", "Alessandria", "Ancona", "Aosta", "Arezzo", "Ascoli Piceno", "Asti", "Avellino", "Bari", "Barletta-Andria-Trani", "Belluno", "Benevento", "Bergamo", "Biella", "Bologna", "Bolzano", "Brescia", "Brindisi", "Cagliari", "Caltanissetta", "Campobasso", "Caserta", "Catania", "Catanzaro", "Chieti", "Como", "Cosenza", "Cremona", "Crotone", "Cuneo", "Enna", "Fermo", "Ferrara", "Firenze", "Foggia", "Forlì-Cesena", "Frosinone", "Genova", "Gorizia", "Grosseto", "Imperia", "Isernia", "La Spezia", "L'Aquila", "Latina", "Lecce", "Lecco", "Livorno", "Lodi", "Lucca", "Macerata", "Mantova", "Massa-Carrara", "Matera", "Messina", "Milano", "Modena", "Monza e della Brianza", "Napoli", "Novara", "Nuoro", "Oristano", "Padova", "Palermo", "Parma", "Pavia", "Perugia", "Pesaro e Urbino", "Pescara", "Piacenza", "Pisa", "Pistoia", "Pordenone", "Potenza", "Prato", "Ragusa", "Ravenna", "Reggio Calabria", "Reggio Emilia", "Rieti", "Rimini", "Roma", "Rovigo", "Salerno", "Sassari", "Savona", "Siena", "Siracusa", "Sondrio", "Sud Sardegna", "Taranto", "Teramo", "Terni", "Torino", "Trapani", "Trento", "Treviso", "Trieste", "Udine", "Varese", "Venezia", "Verbano-Cusio-Ossola", "Vercelli", "Verona", "Vibo Valentia", "Vicenza", "Viterbo"];
+    function normAR(s2) { return String(s2 || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+    function provinciaDiR(a) {
+      if (a.provincia) return a.provincia;
+      const z = normAR(a.zona);
+      for (const pr of PROVINCE_R) { if (z && z.includes(normAR(pr))) return pr; }
+      return "";
+    }
+
+    (async () => {
+      try {
+        const q = query(collection(db, "annunci"),
+          where("stato", "==", "approvato"), limit(200));
+        const snap = await getDocs(q);
+        let annunci = [];
+        snap.forEach((d) => {
+          const a = d.data();
+          if (a.sito === SITO) annunci.push(Object.assign({ id: d.id }, a));
+        });
+        ordina(annunci);
+        const scelta = txt("categoria");
+        const ricerca = txt("q").toLowerCase();
+        const fMarca = txt("marca").toLowerCase();
+        const fModello = txt("modello").toLowerCase();
+        const fAnnoDa = num("annoDa");
+        const fAnnoA = num("annoA");
+        const fCil = num("cilindrata");
+        const fAlim = txt("alimentazione");
+        const fCambio = txt("cambio");
+        const fKm = num("km");
+        const fPrezzoMin = num("prezzoMin");
+        const fPrezzoMax = num("prezzoMax");
+        const fCitta = txt("citta").toLowerCase();
+        const fProv = txt("provincia");
+        const fData = num("data");
+        const fOrdina = txt("ordina");
+        const fFoto = txt("foto") === "1";
+        const trovati = annunci.filter((a) => {
+          const cat = a.categoria === "Altro" ? "Altri veicoli" : a.categoria;
+          if (scelta && cat !== scelta) return false;
+          if (ricerca) {
+            const testo = [a.titolo, a.descrizione, a.zona, a.marca, a.modello, a.categoria].join(" ").toLowerCase();
+            if (!testo.includes(ricerca)) return false;
+          }
+          if (fMarca && a.marca && !String(a.marca).toLowerCase().includes(fMarca)) return false;
+          if (fModello && a.modello && !String(a.modello).toLowerCase().includes(fModello)) return false;
+          if (fAnnoDa !== null && a.anno != null && Number(a.anno) < fAnnoDa) return false;
+          if (fAnnoA !== null && a.anno != null && Number(a.anno) > fAnnoA) return false;
+          if (fCil !== null && a.cilindrata != null && Number(a.cilindrata) > fCil) return false;
+          if (fAlim && a.alimentazione && a.alimentazione !== fAlim) return false;
+          if (fCambio && a.cambio && a.cambio !== fCambio) return false;
+          if (fKm !== null && a.chilometri != null && Number(a.chilometri) > fKm) return false;
+          const pr = prezzoNumR(a);
+          if (fPrezzoMin !== null && pr !== null && pr < fPrezzoMin) return false;
+          if (fPrezzoMax !== null && pr !== null && pr > fPrezzoMax) return false;
+          if (fCitta && a.zona && !String(a.zona).toLowerCase().includes(fCitta)) return false;
+          if (fProv && provinciaDiR(a) !== fProv) return false;
+          if (fData !== null) { const c = ((a.creato || {}).seconds) || 0; if (!c || c < Date.now() / 1000 - fData * 86400) return false; }
+          if (fFoto && !(a.foto && a.foto.length)) return false;
+          return true;
+        });
+        let ordinati = trovati;
+        if (fOrdina === "prezzo-su" || fOrdina === "prezzo-giu") {
+          const dir = fOrdina === "prezzo-su" ? 1 : -1;
+          ordinati = trovati.slice().sort((x, y) => {
+            const nx = prezzoNumR(x), ny = prezzoNumR(y);
+            if (nx === null && ny === null) return 0;
+            if (nx === null) return 1;
+            if (ny === null) return -1;
+            return (nx - ny) * dir;
+          });
+        }
+        const riep = document.getElementById("risultati-riepilogo");
+        if (riep) {
+          const parti = [];
+          if (scelta) parti.push("categoria: " + scelta);
+          if (ricerca) parti.push("\u00ab" + ricerca + "\u00bb");
+          if (fMarca) parti.push("marca: " + fMarca);
+          if (fModello) parti.push("modello: " + fModello);
+          if (fAnnoDa !== null || fAnnoA !== null) parti.push("anno: " + (fAnnoDa !== null ? fAnnoDa : "\u2026") + "–" + (fAnnoA !== null ? fAnnoA : "\u2026"));
+          if (fCil !== null) parti.push("cilindrata max: " + fCil + " cc");
+          if (fAlim) parti.push("alimentazione: " + fAlim);
+          if (fCambio) parti.push("cambio: " + fCambio);
+          if (fKm !== null) parti.push("km max: " + Number(fKm).toLocaleString("it-IT"));
+          if (fPrezzoMin !== null || fPrezzoMax !== null) parti.push("prezzo: " + (fPrezzoMin !== null ? fPrezzoMin + " \u20ac" : "\u2026") + " – " + (fPrezzoMax !== null ? fPrezzoMax + " \u20ac" : "\u2026"));
+          if (fCitta) parti.push("città: " + fCitta);
+          if (fProv) parti.push("provincia: " + fProv);
+          if (fFoto) parti.push("solo con foto");
+          riep.innerHTML = "<strong>" + ordinati.length + (ordinati.length === 1 ? " annuncio trovato" : " annunci trovati") + "</strong>" +
+            (parti.length ? " per " + parti.map(esc).join(" · ") : " (nessun filtro: tutti gli annunci della vetrina)") +
+            '. <a href="index.html">Modifica la ricerca</a>';
+        }
+        if (!ordinati.length) {
+          risultati.innerHTML = '<p style="text-align:center;color:#666">Nessun annuncio corrisponde ai criteri di ricerca. <a href="index.html">Prova con filtri diversi</a>.</p>';
+          return;
+        }
+        let html = '<div class="gann-grid">';
+        ordinati.forEach((a) => {
+          const cat = a.categoria === "Altro" ? "Altri veicoli" : a.categoria;
+          html += '<a class="gann-card gann-link" href="annuncio.html?id=' + encodeURIComponent(a.id || "") + '">' + fotoHtml(a) + '<div class="gann-body"><h3>' + esc(a.titolo) + '</h3>' +
+            '<div class="gann-spec">' + dettagliHtmlR(a) + '</div>' +
+            '<p class="gann-prezzo"><strong>' + esc(a.prezzo) + '</strong> · ' +
+            esc(a.zona) + '</p><p><span class="etichetta-categoria">' +
+            esc(cat) + '</span></p></div></a>';
+        });
+        risultati.innerHTML = html + "</div>";
+      } catch (e) {
+        risultati.innerHTML = '<p style="text-align:center;color:#666">Impossibile caricare i risultati al momento: riprova tra poco.</p>';
+      }
+    })();
   }
 
   // --- Pagina annuncio: dettaglio del singolo annuncio (annuncio.html?id=...) ---
@@ -238,22 +395,27 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
         const cat = a.categoria === "Altro" ? "Altri veicoli" : a.categoria;
         const meta = [cat, a.zona, a.provincia].filter(Boolean).map(esc).join(" · ");
         if (meta) html += '<p class="dett-meta">' + meta + "</p>";
-        const tec = [];
-        const mm = [a.marca, a.modello].filter(Boolean).join(" ");
-        if (mm) tec.push(mm);
-        if (a.anno != null && a.anno !== "") tec.push(String(a.anno));
-        if (a.chilometri != null && a.chilometri !== "") tec.push(Number(a.chilometri).toLocaleString("it-IT") + " km");
-        if (a.cilindrata != null && a.cilindrata !== "") tec.push(Number(a.cilindrata).toLocaleString("it-IT") + " cc");
-        if (a.alimentazione) tec.push(a.alimentazione.charAt(0).toUpperCase() + a.alimentazione.slice(1));
-        if (a.cambio) tec.push(a.cambio.charAt(0).toUpperCase() + a.cambio.slice(1));
-        if (tec.length) html += '<p class="dett-tecnica">' + tec.map(esc).join(" · ") + "</p>";
+        // Scheda caratteristiche: solo i campi veicolo compilati.
+        const righe = [];
+        if (a.marca) righe.push(["Marca", a.marca]);
+        if (a.modello) righe.push(["Modello", a.modello]);
+        if (a.anno != null && a.anno !== "") righe.push(["Anno", String(a.anno)]);
+        if (a.cilindrata != null && a.cilindrata !== "") righe.push(["Cilindrata", Number(a.cilindrata).toLocaleString("it-IT") + " cc"]);
+        if (a.alimentazione) righe.push(["Alimentazione", a.alimentazione.charAt(0).toUpperCase() + a.alimentazione.slice(1)]);
+        if (a.cambio) righe.push(["Cambio", a.cambio.charAt(0).toUpperCase() + a.cambio.slice(1)]);
+        if (a.chilometri != null && a.chilometri !== "") righe.push(["Chilometri", Number(a.chilometri).toLocaleString("it-IT") + " km"]);
+        if (righe.length) {
+          html += '<h2>Caratteristiche</h2><dl class="dett-scheda">';
+          righe.forEach((r) => { html += "<div><dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>"; });
+          html += "</dl>";
+        }
         if (a.creato && a.creato.seconds) {
           html += '<p class="dett-meta">Pubblicato il ' +
             new Date(a.creato.seconds * 1000).toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" }) + "</p>";
         }
         if (a.descrizione) html += '<h2>Descrizione</h2><p class="dett-descrizione">' + esc(a.descrizione) + "</p>";
         html += '<div class="dett-contatti"><h2>Ti interessa questo veicolo?</h2>' +
-          "<p>I contatti passano dalla vetrina: scrivi su Messenger alla Pagina Facebook «Siti Web &amp; Social Media Manager» indicando il titolo di questo annuncio e ti mettiamo in contatto con chi lo ha pubblicato, senza esporre indirizzi e numeri in pubblico. Trattativa e passaggio li gestite poi direttamente voi.</p>" +
+          "<p>Premi il bottone CONTATTA IL VENDITORE qui sotto e scrivi direttamente a chi ha pubblicato l'annuncio nella chat interna della vetrina, riservata agli iscritti: vedete solo il nome dell'account, senza esporre indirizzi email e numeri di telefono. Trattativa e passaggio li gestite poi direttamente voi.</p>" +
           '<p><a class="pulsante" href="pubblica.html">Come funzionano gli annunci</a></p></div>';
         html += '<div id="chat-vetrina"></div>';
         html += '<p class="dett-torna"><a href="categoria.html">&larr; Vedi gli altri annunci per categoria</a> · <a href="index.html">Torna alla home</a></p>';

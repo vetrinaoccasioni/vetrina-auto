@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Risultati della ricerca — Vetrina Auto</title>
+<meta name="description" content="Risultati della ricerca su Vetrina Auto: gli annunci di veicoli che corrispondono ai filtri scelti (categoria, marca, modello, anno, prezzo, zona).">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f4e79">
+<link rel="stylesheet" href="style.css">
+<script src="firebase-config.js"></script>
+<link rel="icon" type="image/webp" href="logo.webp">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Risultati della ricerca — Vetrina Auto">
+<meta property="og:description" content="Gli annunci di veicoli che corrispondono alla tua ricerca su Vetrina Auto.">
+<meta property="og:url" content="https://vetrinaauto.space/risultati.html">
+<meta property="og:image" content="https://vetrinaauto.space/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<style>
+.percorso{color:var(--grigio);font-size:.95rem;margin:.5rem 0 0}
+.percorso a{color:var(--blu);text-decoration:none}
+.percorso a:hover{text-decoration:underline}
+.risultati-riepilogo{text-align:center;color:#445;margin:1rem auto;max-width:860px}
+/* Annunci compatti stile gallery (stesse card della home) */
+.gann-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+.gann-card{background:#fff;border:1px solid #e3e9f2;border-radius:12px;overflow:hidden;box-shadow:0 4px 12px rgba(20,40,70,.07);transition:transform .25s ease,box-shadow .25s ease}
+a.gann-card{display:block;text-decoration:none;color:inherit;cursor:pointer}
+.gann-card:hover{transform:translateY(-4px);box-shadow:0 10px 22px rgba(20,40,70,.14)}
+.gann-card .foto-annuncio{width:100%;height:96px;object-fit:cover;display:block}
+.gann-card .foto-mini{display:flex;gap:4px;padding:4px 6px 0}
+.gann-card .foto-mini img{width:30px;height:22px;object-fit:cover;border-radius:4px}
+.gann-body{padding:8px 10px 10px}
+.gann-body h3{margin:0 0 4px;font-size:13.5px;line-height:1.35;color:#1f4e79;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gann-spec{font-size:11px;color:#667;line-height:1.4;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:4px}
+.gann-spec p{margin:0;font-size:11px}
+.gann-prezzo{margin:0 0 5px;font-size:12.5px;color:#445}
+.gann-body .etichetta-categoria{font-size:10.5px;padding:2px 8px}
+</style>
+<style id="protezione-copia">
+/* Protezione contenuti dalla copia (deterrente) */
+html,body{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
+img{-webkit-user-drag:none!important;user-drag:none!important}
+</style>
+</head>
+<body>
+<header>
+  <img src="logo.webp" alt="Logo Vetrina Auto" style="display:block;margin:10px auto;max-width:200px;height:auto">
+  <p class="nome-sito">Vetrina Auto</p>
+  <p class="sottotitolo">Annunci di auto, moto e veicoli da tutta Italia</p>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="pubblica.html">Pubblica un annuncio</a></li>
+      <li><a href="copia-gratuita.html">Copia gratuita</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="account.html" id="auth-link">Accedi</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <p class="percorso"><a href="index.html">Home</a> &rsaquo; Risultati della ricerca</p>
+  <h1>Risultati della ricerca</h1>
+  <p class="risultati-riepilogo" id="risultati-riepilogo">Ricerca in corso&hellip;</p>
+  <div id="risultati-annunci">
+    <p style="text-align:center;color:#666">Caricamento degli annunci&hellip;</p>
+  </div>
+  <p style="text-align:center;margin:22px 0"><a class="pulsante" href="index.html">Nuova ricerca</a> <a class="pulsante" href="categoria.html">Vedi le categorie</a></p>
+</main>
+
+<footer>
+  <p>Vetrina Auto — vetrina di annunci di veicoli gestita da Gianluca Bisesi, attivit&agrave; &laquo;Siti Web &amp; Social Media Manager&raquo;</p>
+  <p><a class="pulsante" href="mailto:contatti@vetrina2027.it">Scrivimi via email</a> <a class="pulsante pulsante-whatsapp" href="https://wa.me/393791607767?text=Buongiorno%2C%20vorrei%20informazioni" target="_blank" rel="noopener">Contattami su WhatsApp</a></p>
+  <p><a href="privacy.html">Privacy</a></p>
+</footer>
+<script type="module" src="auth.js"></script>
+<script type="module" src="annunci.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
+</script>
+<script data-goatcounter="https://vetrinaauto.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script id="protezione-copia-js">
+/* Protezione contenuti dalla copia (deterrente): tasto destro, selezione, trascinamento, scorciatoie */
+document.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+document.addEventListener('dragstart', function(e){ e.preventDefault(); });
+document.addEventListener('copy', function(e){ e.preventDefault(); });
+document.addEventListener('cut', function(e){ e.preventDefault(); });
+document.addEventListener('keydown', function(e){
+  if((e.ctrlKey || e.metaKey) && ['c','x','u','s','p','a'].includes(e.key.toLowerCase())){ e.preventDefault(); }
+  if(e.key === 'F12'){ e.preventDefault(); }
+});
+</script>
+<div class="installa-app" style="text-align:center;margin:18px auto;max-width:500px;padding:0 12px"><button type="button" id="btn-installa-app" style="background:linear-gradient(180deg,#f5c542,#d9a41c);color:#20303f;border:2px solid #c9a227;border-radius:999px;padding:10px 24px;font-weight:800;font-size:1rem;cursor:pointer;width:100%">📲 Scarica l'app sul cellulare</button><p id="installa-app-hint" style="display:none;font-size:.9rem;color:#445;margin-top:8px">Per installare: apri il menu del browser (⋮ oppure Condividi) e tocca «Installa app» o «Aggiungi a schermata Home».</p></div>
+<script src="installa-app.js" defer></script>
+<script src="titoli-coda.js"></script>
+</body>
+</html>

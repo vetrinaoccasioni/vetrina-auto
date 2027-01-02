@@ -30,6 +30,10 @@
 .dett-prezzo{font-size:1.5rem;font-weight:800;color:var(--blu);margin:.4rem 0}
 .dett-meta{color:var(--grigio);margin:.15rem 0}
 .dett-tecnica{font-size:1rem;margin:.3rem 0}
+.dett-scheda{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:.4rem 0 1rem}
+.dett-scheda div{background:#f7fafc;border:1px solid #d7e3ee;border-radius:12px;padding:10px 12px;text-align:center}
+.dett-scheda dt{font-size:.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--grigio)}
+.dett-scheda dd{margin:2px 0 0;font-size:1.05rem;font-weight:700}
 .dett-descrizione{white-space:pre-line}
 .dett-contatti{background:#f7fafc;border:1.5px solid #d7e3ee;border-radius:14px;padding:16px 18px;margin:22px 0}
 .dett-contatti h2{margin-top:0}
@@ -95,5 +99,6 @@ document.addEventListener('keydown', function(e){
 </script>
 <div class="installa-app" style="text-align:center;margin:18px auto;max-width:500px;padding:0 12px"><button type="button" id="btn-installa-app" style="background:linear-gradient(180deg,#f5c542,#d9a41c);color:#20303f;border:2px solid #c9a227;border-radius:999px;padding:10px 24px;font-weight:800;font-size:1rem;cursor:pointer;width:100%">📲 Scarica l'app sul cellulare</button><p id="installa-app-hint" style="display:none;font-size:.9rem;color:#445;margin-top:8px">Per installare: apri il menu del browser (⋮ oppure Condividi) e tocca «Installa app» o «Aggiungi a schermata Home».</p></div>
 <script src="installa-app.js" defer></script>
+<script src="titoli-coda.js"></script>
 </body>
 </html>
